@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Sileta</title>
+  <meta name="description" content="Learn why Sileta was built to put every bill, subscription, tax reserve, and team payout on calm, predictable autopilot." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --obsidian: #060608;
+      --footer-dark: #0A0A0C;
+      --surface-dark: #111216;
+      --stone-bg: #F4F5F7;
+      --ink-dark: #0A0A0C;
+      --hairline-dark: rgba(255, 255, 255, 0.09);
+      --hairline-light: rgba(10, 10, 12, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--obsidian);
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--obsidian);
+      color: #ffffff;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .container-narrow {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container, .container-narrow {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+
+    /* Typography */
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .font-editorial-italic {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .tabular-figures {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .eyebrow-dark { color: #71717A; }
+    .eyebrow-light { color: #A1A1AA; }
+
+    /* =====================================================
+       1. BORDERLESS FEATHERED-BLUR NAVBAR
+    ===================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      width: 100%;
+    }
+
+    .nav-feathered-blur {
+      pointer-events: none;
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 92px;
+      opacity: 0;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-feathered-blur.is-visible { opacity: 1; }
+
+    .nav-inner {
+      position: relative;
+      z-index: 10;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      min-width: 0;
+    }
+
+    .nav-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      flex-shrink: 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .nav-link { transition: color 0.2s ease; }
+    .nav-link:hover, .nav-link.is-active { color: #ffffff; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-login-btn {
+      display: none;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      transition: opacity 0.2s ease, color 0.25s ease;
+    }
+
+    .nav-login-btn:hover { opacity: 0.78; }
+
+    .nav-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #111216;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-cta-btn:hover { opacity: 0.9; }
+    .nav-cta-btn svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.25s var(--ease-out-expo);
+    }
+    .nav-cta-btn:hover svg { transform: translate(2px, -2px); }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 10px;
+      color: #ffffff;
+      transition: background-color 0.2s ease, color 0.25s ease;
+    }
+    .mobile-menu-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .site-header.over-light .nav-brand { color: #111216; }
+    .site-header.over-light .nav-links { color: rgba(17, 18, 22, 0.65); }
+    .site-header.over-light .nav-link:hover,
+    .site-header.over-light .nav-link.is-active { color: #111216; }
+    .site-header.over-light .nav-login-btn { color: #111216; }
+    .site-header.over-light .nav-cta-btn { background: #111216; color: #ffffff; }
+    .site-header.over-light .mobile-menu-btn { color: #111216; }
+    .site-header.over-light .mobile-menu-btn:hover { background: rgba(17, 18, 22, 0.06); }
+
+    .mobile-menu-dropdown {
+      position: relative;
+      z-index: 10;
+      margin: 4px 16px 0;
+      border-radius: 22px;
+      background: rgba(14, 15, 19, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu-dropdown a,
+    .mobile-menu-dropdown button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #E4E4E7;
+    }
+
+    .mobile-menu-dropdown a:hover,
+    .mobile-menu-dropdown button:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .mobile-menu-dropdown .mobile-login-item {
+      color: #ffffff;
+      font-weight: 600;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 4px;
+      padding-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .nav-login-btn { display: inline-flex; }
+      .nav-cta-btn { padding: 7px 16px; font-size: 13px; }
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .mobile-menu-btn, .mobile-menu-dropdown { display: none !important; }
+    }
+
+    /* =====================================================
+       SHARED BUTTONS & SECTION SURFACES
+    ===================================================== */
+    .btn-pill-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #111216;
+      font-size: 14.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+      transition: transform 0.25s var(--ease-out-expo), background-color 0.2s ease;
+    }
+
+    .btn-pill-white:hover {
+      background: #F4F4F5;
+      transform: translateY(-1px);
+    }
+
+    .btn-pill-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: rgba(10, 10, 12, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .btn-pill-glass:hover {
+      background: rgba(18, 19, 24, 0.8);
+      border-color: rgba(255, 255, 255, 0.36);
+      transform: translateY(-1px);
+    }
+
+    .section-dark-obsidian {
+      position: relative;
+      width: 100%;
+      padding: 76px 0;
+      background-color: var(--obsidian);
+      background-image: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, transparent 72%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .section-light-stone {
+      position: relative;
+      width: 100%;
+      padding: 76px 0;
+      background-color: var(--stone-bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(10, 10, 12, 0.045) 0%, transparent 70%),
+        radial-gradient(rgba(10, 10, 12, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      color: var(--ink-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--hairline-light);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .section-dark-obsidian,
+      .section-light-stone {
+        padding: 112px 0;
+      }
+    }
+
+    .section-header-center {
+      max-width: 660px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-h2-light {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      font-size: 27px;
+      line-height: 1.09;
+      color: var(--ink-dark);
+    }
+
+    .section-h2-light .font-editorial-italic {
+      color: #3F3F46;
+      font-size: 1.08em;
+    }
+
+    .section-h2-dark {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      font-size: 27px;
+      line-height: 1.09;
+      color: #ffffff;
+    }
+
+    .section-h2-dark .font-editorial-italic {
+      color: #D4D4D8;
+      font-size: 1.08em;
+    }
+
+    @media (min-width: 640px) {
+      .section-h2-light, .section-h2-dark { font-size: 40px; }
+    }
+    @media (min-width: 1024px) {
+      .section-h2-light, .section-h2-dark { font-size: 48px; }
+    }
+
+    .section-sub-light {
+      margin: 14px 0 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #52525B;
+    }
+
+    .section-sub-dark {
+      margin: 14px 0 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #A1A1AA;
+    }
+
+    @media (min-width: 640px) {
+      .section-sub-light, .section-sub-dark { font-size: 17px; }
+    }
+
+    /* =====================================================
+       2. ABOUT HERO SECTION
+    ===================================================== */
+    .about-hero {
+      position: relative;
+      width: 100%;
+      padding: 120px 0 76px;
+      background-color: var(--obsidian);
+      background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.06) 0%, transparent 72%);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .about-hero {
+        padding: 148px 0 112px;
+      }
+    }
+
+    .about-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .about-hero-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 44px;
+      }
+      .about-hero-copy { grid-column: span 6 / span 6; }
+      .about-hero-card-col { grid-column: span 6 / span 6; }
+    }
+
+    .about-hero-title {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      font-size: 32px;
+      line-height: 1.07;
+      color: #ffffff;
+    }
+
+    .about-hero-title .font-editorial-italic {
+      color: #D4D4D8;
+      font-size: 1.08em;
+    }
+
+    @media (min-width: 640px) { .about-hero-title { font-size: 48px; } }
+    @media (min-width: 1024px) { .about-hero-title { font-size: 54px; } }
+
+    .about-hero-sub {
+      margin: 18px 0 0;
+      max-width: 520px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #D4D4D8;
+    }
+
+    @media (min-width: 640px) { .about-hero-sub { font-size: 17.5px; } }
+
+    .about-cta-row {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .about-cta-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+
+    .manifesto-card {
+      border-radius: 28px;
+      padding: 26px;
+      background: linear-gradient(180deg, #13151A 0%, #0C0D10 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    @media (min-width: 640px) { .manifesto-card { padding: 34px; } }
+
+    .manifesto-quote {
+      margin: 0;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 25px;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) { .manifesto-quote { font-size: 30px; } }
+
+    .manifesto-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .manifesto-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+    }
+
+    /* =====================================================
+       3. OUR STORY + PROOF FIGURES (STONE-MIST LIGHT)
+    ===================================================== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .story-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 48px;
+      }
+      .story-left { grid-column: span 5 / span 5; }
+      .story-right { grid-column: span 7 / span 7; }
+    }
+
+    .story-prose {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #3F3F46;
+    }
+
+    .story-prose:last-child { margin-bottom: 0; }
+
+    .stats-grid-light {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--hairline-light);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .stats-grid-light {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+      }
+    }
+
+    .stat-num-light {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      letter-spacing: -0.03em;
+      color: var(--ink-dark);
+    }
+
+    @media (min-width: 640px) { .stat-num-light { font-size: 36px; } }
+
+    .stat-label-light {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #52525B;
+    }
+
+    /* =====================================================
+       4. CORE PRINCIPLES (OBSIDIAN DARK)
+    ===================================================== */
+    .pillars-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .pillars-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .pillar-card {
+      border-radius: 26px;
+      padding: 28px;
+      background: linear-gradient(180deg, #13151A 0%, #0C0D10 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.3s ease, transform 0.3s var(--ease-out-expo);
+    }
+
+    .pillar-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-3px);
+    }
+
+    .pillar-foot {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #D4D4D8;
+    }
+
+    /* =====================================================
+       5. WHO WE SERVE + FINAL CTA (STONE-MIST LIGHT)
+    ===================================================== */
+    .audience-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .audience-card {
+      border-radius: 26px;
+      padding: 28px;
+      background: #ffffff;
+      border: 1px solid rgba(10, 10, 12, 0.09);
+      box-shadow: 0 18px 44px rgba(10, 10, 12, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    @media (min-width: 640px) { .audience-card { padding: 34px; } }
+
+    .audience-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #3F3F46;
+    }
+
+    .audience-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .audience-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #0A0A0C;
+      flex-shrink: 0;
+    }
+
+    .about-cta-banner {
+      margin-top: 56px;
+      border-radius: 28px;
+      background: #0A0A0C;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .about-cta-banner { padding: 48px; }
+    }
+
+    @media (min-width: 1024px) {
+      .about-cta-banner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    /* =====================================================
+       6. FOOTER + FLOWING SILK WAVE
+    ===================================================== */
+    .site-footer {
+      position: relative;
+      width: 100%;
+      background-color: var(--footer-dark);
+      color: #ffffff;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 56px 0 0;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) { .site-footer { padding: 76px 0 0; } }
+
+    .footer-top-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (min-width: 768px) {
+      .footer-top-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 32px;
+        padding-bottom: 52px;
+      }
+      .foot-col-brand { grid-column: span 6 / span 6; }
+      .foot-col-care { grid-column: span 3 / span 3; border-top: none !important; padding-top: 0 !important; }
+      .foot-col-quick { grid-column: span 3 / span 3; border-top: none !important; border-bottom: none !important; padding: 0 !important; }
+      .foot-col-cta { grid-column: span 12 / span 12; }
+    }
+
+    @media (min-width: 1024px) {
+      .footer-top-grid { gap: 40px; }
+      .foot-col-brand { grid-column: span 3 / span 3; }
+      .foot-col-care { grid-column: span 2 / span 2; }
+      .foot-col-quick { grid-column: span 3 / span 3; }
+      .foot-col-cta { grid-column: span 4 / span 4; }
+    }
+
+    .footer-wordmark-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .social-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #A1A1AA;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .social-circle:hover {
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    .footer-acc-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .footer-col-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .footer-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #A1A1AA;
+    }
+
+    .footer-list.is-mobile-collapsed { display: none; }
+
+    @media (min-width: 768px) {
+      .footer-acc-btn { cursor: default; }
+      .footer-acc-plus { display: none; }
+      .footer-list.is-mobile-collapsed { display: flex; }
+    }
+
+    .footer-list a:hover,
+    .footer-list button:hover {
+      color: #ffffff;
+    }
+
+    .footer-cta-card {
+      border-radius: 18px;
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-cta-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0A0A0C;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .footer-cta-btn:hover { background: #E4E4E7; }
+
+    .footer-wave-stage {
+      position: relative;
+      width: 100%;
+      margin-top: 22px;
+      padding-bottom: 24px;
+    }
+
+    .footer-wave-bg {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) { .footer-wave-bg { height: 156px; } }
+
+    @keyframes waveDriftSlow {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-2.5%, 4px, 0); }
+    }
+
+    @keyframes waveDriftReverse {
+      0%, 100% { transform: translate3d(-2%, 0, 0); }
+      50% { transform: translate3d(0.5%, -3px, 0); }
+    }
+
+    .wave-layer-1 {
+      width: 106%;
+      height: 100%;
+      animation: waveDriftSlow 14s ease-in-out infinite;
+    }
+
+    .wave-layer-2 {
+      position: absolute;
+      inset: 0;
+      width: 106%;
+      height: 100%;
+      animation: waveDriftReverse 18s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wave-layer-1, .wave-layer-2 { animation: none; }
+    }
+
+    .footer-bottom-row {
+      position: relative;
+      z-index: 2;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12px;
+      color: #71717A;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .footer-bottom-row {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 20px;
+    }
+
+    .footer-legal-links button:hover,
+    .footer-legal-links a:hover { color: #E4E4E7; }
+
+    /* =====================================================
+       MODALS & ANIMATIONS
+    ===================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(6, 6, 8, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .app-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 28px;
+      background: linear-gradient(180deg, #14161B 0%, #0A0B0E 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      padding: 24px;
+      color: #ffffff;
+      animation: modalPop 0.28s var(--ease-out-expo);
+    }
+
+    @media (min-width: 640px) { .app-modal-card { padding: 34px; } }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #D4D4D8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .app-modal-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-right: 40px;
+    }
+
+    .sileta-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0A0A0C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .app-modal-context {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 12px;
+      font-weight: 600;
+      color: #E4E4E7;
+    }
+
+    .app-modal-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .app-modal-grid { grid-template-columns: 7fr 5fr; }
+    }
+
+    .platform-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .platform-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .platform-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .platform-btn.is-primary {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #0A0A0C;
+    }
+
+    .platform-btn.is-primary:hover { background: #E4E4E7; }
+
+    .platform-btn-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .platform-title { display: block; font-size: 13.5px; font-weight: 700; }
+    .platform-meta { display: block; font-size: 11.5px; opacity: 0.72; }
+
+    .qr-card {
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .qr-frame {
+      padding: 12px;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .login-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 26px;
+      background: #ffffff;
+      color: #0A0A0C;
+      padding: 28px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+      animation: modalPop 0.28s var(--ease-out-expo);
+    }
+
+    @keyframes heroFadeUp {
+      0% { opacity: 0; transform: translate3d(0, 22px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+    }
+
+    .hero-anim-1 { animation: heroFadeUp 0.75s var(--ease-out-expo) 0.04s both; }
+    .hero-anim-2 { animation: heroFadeUp 0.75s var(--ease-out-expo) 0.12s both; }
+    .hero-anim-3 { animation: heroFadeUp 0.75s var(--ease-out-expo) 0.2s both; }
+    .hero-anim-4 { animation: heroFadeUp 0.8s var(--ease-out-expo) 0.26s both; }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 320px;
+      width: calc(100% - 40px);
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      border-radius: 16px;
+      background: rgba(14, 15, 19, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 14px 16px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       1. BORDERLESS FEATHERED-BLUR NAVBAR
+  ========================================================== -->
+  <header id="siteHeader" class="site-header">
+    <div id="navBlurLayer" class="nav-feathered-blur"></div>
+
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="nav-brand">Sileta</a>
+
+        <nav class="nav-links">
+          <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+          <a href="index.html#payouts" class="nav-link">Payouts</a>
+          <a href="index.html#calculators" class="nav-link">Calculators</a>
+          <a href="index.html#security" class="nav-link">Security</a>
+          <a href="about.html" class="nav-link is-active">About</a>
+        </nav>
+      </div>
+
+      <div class="nav-actions">
+        <button onclick="openLoginModal()" class="nav-login-btn">Log in</button>
+        <button onclick="openDownloadModal('full automated settlements')" class="nav-cta-btn">
+          <span>Get the App</span>
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+        </button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu-dropdown hidden">
+      <a href="index.html#how-it-works" onclick="closeMobileMenu()">How It Works</a>
+      <a href="index.html#payouts" onclick="closeMobileMenu()">Payouts</a>
+      <a href="index.html#calculators" onclick="closeMobileMenu()">Calculators</a>
+      <a href="index.html#security" onclick="closeMobileMenu()">Security</a>
+      <a href="about.html" onclick="closeMobileMenu()">About</a>
+      <button onclick="closeMobileMenu(); openLoginModal()" class="mobile-login-item">Log in</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. ABOUT HERO SECTION
+  ========================================================== -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="about-hero-grid">
+        <div class="about-hero-copy">
+          <p class="eyebrow eyebrow-light hero-anim-1">About Sileta</p>
+          <h1 class="about-hero-title hero-anim-1">
+            Built so you never think about <span class="font-editorial-italic">due dates</span> again.
+          </h1>
+          <p class="about-hero-sub hero-anim-2">
+            Our mission is to build the cleanest, most effortless automated financial engine for everyday bills, tax reserves, and team payouts—so your time goes back into living and building.
+          </p>
+
+          <div class="about-cta-row hero-anim-3">
+            <button onclick="openDownloadModal('Sileta Autopilot')" class="btn-pill-white">
+              <span>Download Sileta</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+            </button>
+            <a href="#story" class="btn-pill-glass">
+              <span>Read Our Story</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="about-hero-card-col hero-anim-4">
+          <div class="manifesto-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+              <span style="font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#A1A1AA;">
+                Our Guiding Rule
+              </span>
+              <span style="padding:5px 11px; border-radius:999px; background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.28); color:#34D399; font-size:11.5px; font-weight:600;">
+                Est. 2024 &bull; Sileta Financial
+              </span>
+            </div>
+
+            <blockquote class="manifesto-quote">
+              &ldquo;Financial software should feel like quiet infrastructure—invisible when life is busy, and completely transparent when you check in.&rdquo;
+            </blockquote>
+
+            <div class="manifesto-rows tabular-figures">
+              <div class="manifesto-row">
+                <span style="color:#E4E4E7; font-weight:600;">1. Connect &amp; Consolidate</span>
+                <span style="color:#A1A1AA;">Under 60 seconds</span>
+              </div>
+              <div class="manifesto-row">
+                <span style="color:#E4E4E7; font-weight:600;">2. Auto-Reserve Taxes &amp; Rent</span>
+                <span style="color:#A1A1AA;">Isolated per deposit</span>
+              </div>
+              <div class="manifesto-row">
+                <span style="color:#E4E4E7; font-weight:600;">3. Instant Team &amp; Bill Clearing</span>
+                <span style="color:#34D399; font-weight:600;">99.98% On-Time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. OUR STORY + METRICS (STONE-MIST LIGHT)
+  ========================================================== -->
+  <section id="story" data-nav-theme="light" class="section-light-stone">
+    <div class="container-narrow">
+      <div class="story-grid">
+        <div class="reveal-up story-left">
+          <p class="eyebrow eyebrow-dark">Why We Started</p>
+          <h2 class="section-h2-light">
+            The problem wasn&apos;t your budget—it was the <span class="font-editorial-italic">friction.</span>
+          </h2>
+        </div>
+
+        <div class="reveal-up story-right" style="transition-delay: 90ms;">
+          <p class="story-prose">
+            Most people spend hours every month juggling a dozen separate logins—checking when Netflix renews, remembering municipal water and electricity cutoffs, manually wiring rent on the first, and hoping enough was set aside before tax season arrives.
+          </p>
+          <p class="story-prose">
+            For small business owners and lean teams, that friction multiplies. Calculating break-even numbers in scattered spreadsheets while manually paying contractors one by one leaves zero room for calm focus.
+          </p>
+          <p class="story-prose">
+            We built <strong>Sileta</strong> to replace that chaos with one quiet, predictable monthly rhythm. Connect your bills, subscriptions, tax rules, and team links once—and let Sileta settle every obligation accurately, on time, and strictly under your control.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal-up stats-grid-light tabular-figures" style="transition-delay: 140ms;">
+        <div>
+          <p class="stat-num-light">142,000+</p>
+          <p class="stat-label-light">Households &amp; teams automated on Sileta</p>
+        </div>
+        <div>
+          <p class="stat-num-light">$420M+</p>
+          <p class="stat-label-light">Bills, rent &amp; team payouts settled yearly</p>
+        </div>
+        <div>
+          <p class="stat-num-light">&lt; 60 sec</p>
+          <p class="stat-label-light">Average setup time for a new autopilot rule</p>
+        </div>
+        <div>
+          <p class="stat-num-light">99.98%</p>
+          <p class="stat-label-light">On-time clearing accuracy across all rails</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CORE PRINCIPLES (OBSIDIAN DARK)
+  ========================================================== -->
+  <section class="section-dark-obsidian">
+    <div class="container">
+      <div class="reveal-up section-header-center">
+        <p class="eyebrow eyebrow-light">How We Think</p>
+        <h2 class="section-h2-dark">
+          Three principles behind every <span class="font-editorial-italic">transaction.</span>
+        </h2>
+        <p class="section-sub-dark">
+          Automation only works when you trust both the math and the custody protecting your money.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="reveal-up pillar-card" style="transition-delay: 60ms;">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <span style="font-size:12px; font-weight:600; color:#71717A; letter-spacing:0.04em;">01 / ZERO MENTAL LOAD</span>
+            <h3 class="font-display" style="margin:0; font-size:21px; font-weight:700; color:#ffffff;">One predictable cadence</h3>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:#A1A1AA;">
+              Instead of twenty scattered card alerts across the month, Sileta bundles streaming, utilities, rent, and recurring tools into one clean monthly statement.
+            </p>
+          </div>
+          <div class="pillar-foot">Unified Bill &amp; Subscription Ledger</div>
+        </div>
+
+        <div class="reveal-up pillar-card" style="transition-delay: 120ms;">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <span style="font-size:12px; font-weight:600; color:#71717A; letter-spacing:0.04em;">02 / BUILT-IN CLARITY</span>
+            <h3 class="font-display" style="margin:0; font-size:21px; font-weight:700; color:#ffffff;">No blind spots</h3>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:#A1A1AA;">
+              Live expenditure tracking, break-even modeling, unit fixed cost math, and automated 22% tax reserves live directly beside your settlements.
+            </p>
+          </div>
+          <div class="pillar-foot">Real-Time Financial Calculators</div>
+        </div>
+
+        <div class="reveal-up pillar-card" style="transition-delay: 180ms;">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <span style="font-size:12px; font-weight:600; color:#71717A; letter-spacing:0.04em;">03 / ALWAYS YOUR CALL</span>
+            <h3 class="font-display" style="margin:0; font-size:21px; font-weight:700; color:#ffffff;">Authority in one tap</h3>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:#A1A1AA;">
+              True automation never traps you. Pause any subscription, edit a team payout, or trigger our instant kill-switch at any second with AES-256 vault security.
+            </p>
+          </div>
+          <div class="pillar-foot">256-Bit Encryption &amp; Kill-Switch</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. WHO WE SERVE + CTA BANNER (STONE-MIST LIGHT)
+  ========================================================== -->
+  <section data-nav-theme="light" class="section-light-stone">
+    <div class="container">
+      <div class="reveal-up section-header-center">
+        <p class="eyebrow eyebrow-dark">Built For Modern Life &amp; Work</p>
+        <h2 class="section-h2-light">
+          Designed for households and <span class="font-editorial-italic">growing teams.</span>
+        </h2>
+      </div>
+
+      <div class="audience-grid">
+        <div class="reveal-up audience-card" style="transition-delay: 60ms;">
+          <div>
+            <span style="display:inline-block; font-size:12px; font-weight:700; color:#71717A; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">
+              For Individuals &amp; Households
+            </span>
+            <h3 class="font-display" style="margin:0; font-size:24px; font-weight:800; color:#0A0A0C;">
+              Every personal bill, settled quietly.
+            </h3>
+            <p style="margin:10px 0 0; font-size:14.5px; line-height:1.65; color:#52525B;">
+              Keep your home and digital life running without ever logging in to pay an invoice manually.
+            </p>
+          </div>
+
+          <ul class="audience-list">
+            <li><span class="audience-dot"></span><span>Netflix, Spotify, Apple Music, iCloud &amp; Starlink</span></li>
+            <li><span class="audience-dot"></span><span>Monthly rent, municipal water &amp; electricity meters</span></li>
+            <li><span class="audience-dot"></span><span>Automatic 1-to-1 family or landlord transfers</span></li>
+          </ul>
+        </div>
+
+        <div class="reveal-up audience-card" style="transition-delay: 120ms;">
+          <div>
+            <span style="display:inline-block; font-size:12px; font-weight:700; color:#71717A; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">
+              For Founders &amp; Operators
+            </span>
+            <h3 class="font-display" style="margin:0; font-size:24px; font-weight:800; color:#0A0A0C;">
+              Payroll, taxes &amp; SaaS on rails.
+            </h3>
+            <p style="margin:10px 0 0; font-size:14.5px; line-height:1.65; color:#52525B;">
+              Eliminate admin days by automating contractor links, fixed overhead, and quarterly tax vaults.
+            </p>
+          </div>
+
+          <ul class="audience-list">
+            <li><span class="audience-dot"></span><span>Share one sign-up link so your whole team gets paid</span></li>
+            <li><span class="audience-dot"></span><span>Isolate tax reserves automatically on every incoming deposit</span></li>
+            <li><span class="audience-dot"></span><span>Track unit fixed cost and monthly break-even live</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reveal-up about-cta-banner" style="transition-delay: 160ms;">
+        <div style="max-width:560px;">
+          <h2 class="section-h2-dark">
+            Ready to put your finances on <span class="font-editorial-italic">autopilot?</span>
+          </h2>
+          <p style="margin:12px 0 0; font-size:15px; line-height:1.65; color:#A1A1AA;">
+            Download Sileta on iOS, Android, Windows, or macOS and set up your first automated rule in under a minute.
+          </p>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; flex-shrink:0;">
+          <button onclick="openDownloadModal('Sileta for Mobile & Desktop')" class="btn-pill-white">
+            <span>Get the App</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+          <a href="index.html#calculators" class="btn-pill-glass" style="background:#181A20;">
+            <span>Explore Calculators</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. FOOTER + FLOWING SILK WAVE
+  ========================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="foot-col-brand" style="display:flex; flex-direction:column; gap:14px; min-width:0;">
+          <a href="index.html" class="footer-wordmark-brand">Sileta</a>
+          <p style="margin:0; font-size:14px; line-height:1.65; color:#A1A1AA; max-width:290px;">
+            Our mission is to build the cleanest, most effortless automated financial engine for everyday bills and business payouts.
+          </p>
+          <div>
+            <a href="mailto:support@sileta.com" style="font-size:14px; font-weight:500; color:#E4E4E7; text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgba(255,255,255,0.25);">
+              support@sileta.com
+            </a>
+          </div>
+          <div class="footer-socials">
+            <a href="index.html#security" aria-label="X / Twitter" class="social-circle">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="index.html#how-it-works" aria-label="Instagram" class="social-circle">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="index.html#payouts" aria-label="LinkedIn" class="social-circle">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="foot-col-care" style="border-top:1px solid rgba(255,255,255,0.08); padding-top:16px; min-width:0;">
+          <button type="button" onclick="toggleFooterAccordion('footCareList', 'footCareIcon')" class="footer-acc-btn">
+            <span class="footer-col-heading">Customer Care</span>
+            <span id="footCareIcon" class="footer-acc-plus" style="font-size:18px; color:#A1A1AA;">+</span>
+          </button>
+          <ul id="footCareList" class="footer-list is-mobile-collapsed">
+            <li><a href="about.html">About Sileta</a></li>
+            <li><a href="index.html#security">Bank-Grade Safety</a></li>
+            <li><a href="index.html#how-it-works">How Sileta Works</a></li>
+            <li><a href="index.html#calculators">Live Calculators</a></li>
+            <li><button onclick="openLoginModal()">Account Sign In</button></li>
+            <li><button onclick="openDownloadModal('Sileta Support & Account Setup')">Contact Us</button></li>
+          </ul>
+        </div>
+
+        <div class="foot-col-quick" style="border-top:1px solid rgba(255,255,255,0.08); border-bottom:1px solid rgba(255,255,255,0.08); padding:16px 0; min-width:0;">
+          <button type="button" onclick="toggleFooterAccordion('footQuickList', 'footQuickIcon')" class="footer-acc-btn">
+            <span class="footer-col-heading">Quick Links</span>
+            <span id="footQuickIcon" class="footer-acc-plus" style="font-size:18px; color:#A1A1AA;">+</span>
+          </button>
+          <ul id="footQuickList" class="footer-list is-mobile-collapsed">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#how-it-works">Subscriptions &amp; Bills</a></li>
+            <li><a href="index.html#payouts">Individual Auto-Transfers</a></li>
+            <li><a href="index.html#payouts">Team &amp; Group Payouts</a></li>
+            <li><a href="index.html#calculators">Calculators</a></li>
+            <li><button onclick="openDownloadModal('Sileta Desktop & Mobile App')">Download App</button></li>
+          </ul>
+        </div>
+
+        <div class="foot-col-cta footer-cta-card" style="min-width:0;">
+          <h3 class="font-display" style="margin:0; font-weight:800; font-size:18px; color:#ffffff;">Put Your Finances On Autopilot</h3>
+          <p style="margin:0; font-size:14px; line-height:1.6; color:#A1A1AA;">
+            Consolidate your subscriptions, utilities, rent, taxes, and team payouts in less than 60 seconds.
+          </p>
+          <button onclick="openDownloadModal('Sileta Instant Setup')" class="footer-cta-btn">
+            <span>GET STARTED NOW (60s)</span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+          </button>
+          <p class="tabular-figures" style="margin:0; font-size:12px; color:#A1A1AA; text-align:center;">
+            142,000+ households &amp; teams automated
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-wave-stage">
+      <div class="footer-wave-bg" aria-hidden="true">
+        <svg class="wave-layer-1" viewBox="0 0 1440 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="siletaWaveFill1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#272932" stop-opacity="0.34" />
+              <stop offset="50%" stop-color="#3F4250" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#1A1C24" stop-opacity="0.30" />
+            </linearGradient>
+            <linearGradient id="siletaWaveStroke1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.04" />
+              <stop offset="38%" stop-color="#E4E4E7" stop-opacity="0.26" />
+              <stop offset="72%" stop-color="#A1A1AA" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04" />
+            </linearGradient>
+            <linearGradient id="siletaWaveFadeMask" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+              <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </linearGradient>
+            <mask id="waveBottomFade">
+              <rect width="1440" height="200" fill="url(#siletaWaveFadeMask)" />
+            </mask>
+          </defs>
+          <g mask="url(#waveBottomFade)">
+            <path d="M-40,124 C220,42 460,168 740,104 C1010,44 1230,148 1480,78 L1480,210 L-40,210 Z" fill="url(#siletaWaveFill1)" />
+            <path d="M-40,124 C220,42 460,168 740,104 C1010,44 1230,148 1480,78" fill="none" stroke="url(#siletaWaveStroke1)" stroke-width="1.3" />
+          </g>
+        </svg>
+
+        <svg class="wave-layer-2" viewBox="0 0 1440 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="siletaWaveFill2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1E2028" stop-opacity="0.18" />
+              <stop offset="45%" stop-color="#E4E4E7" stop-opacity="0.10" />
+              <stop offset="85%" stop-color="#272932" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#14151A" stop-opacity="0.16" />
+            </linearGradient>
+            <linearGradient id="siletaWaveStroke2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#A1A1AA" stop-opacity="0.06" />
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#A1A1AA" stop-opacity="0.06" />
+            </linearGradient>
+          </defs>
+          <g mask="url(#waveBottomFade)">
+            <path d="M-40,94 C260,172 520,56 820,128 C1080,190 1280,74 1480,118 L1480,210 L-40,210 Z" fill="url(#siletaWaveFill2)" />
+            <path d="M-40,94 C260,172 520,56 820,128 C1080,190 1280,74 1480,118" fill="none" stroke="url(#siletaWaveStroke2)" stroke-width="1.4" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="footer-bottom-row">
+          <p style="margin:0;">&copy;2026, Sileta Financial Inc.</p>
+          <div class="footer-legal-links">
+            <button onclick="showToast('Privacy Notice', '256-bit encrypted custody with zero third-party data selling.')">Privacy Notice</button>
+            <button onclick="showToast('Accessibility Statement', 'WCAG AA contrast and full keyboard navigation supported.')">Accessibility Statement</button>
+            <button onclick="showToast('Terms of Service', 'Standard automated clearing & custodial safeguarding terms apply.')">Terms of Service</button>
+            <a href="index.html#security">Security Portal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       GET THE APP MODAL
+  ========================================================== -->
+  <div id="downloadModal" class="modal-backdrop hidden">
+    <div class="app-modal-card">
+      <button onclick="closeDownloadModal()" class="modal-close-btn" aria-label="Close modal">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="app-modal-badge-row">
+        <div class="sileta-monogram">S</div>
+        <span id="modalContextBadge" class="app-modal-context">App-Locked Feature</span>
+      </div>
+
+      <h3 class="font-display" style="margin:0; font-size:26px; font-weight:800; line-height:1.15; color:#ffffff;">
+        Unlock this in the <span class="font-editorial-italic" style="color:#D4D4D8;">Sileta app.</span>
+      </h3>
+      <p style="margin:10px 0 0; font-size:14.5px; line-height:1.6; color:#A1A1AA;">
+        Install Sileta on Mobile or Desktop to link accounts, authorize recurring bills, and manage team payouts in real time.
+      </p>
+
+      <div class="app-modal-grid">
+        <div class="platform-list">
+          <button onclick="triggerAppDownload('Sileta for iOS (App Store)')" class="platform-btn is-primary">
+            <span class="platform-btn-left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+              <span>
+                <span class="platform-title">Download for iOS</span>
+                <span class="platform-meta">App Store &bull; iPhone &amp; iPad</span>
+              </span>
+            </span>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+          </button>
+
+          <button onclick="triggerAppDownload('Sileta for Android (Play / APK)')" class="platform-btn">
+            <span class="platform-btn-left">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.517.224-.993.609-1.34zM14.852 13.06l2.68 2.68-11.27 6.453 8.59-9.133zm3.892-3.443l2.927 1.676c.77.441.77 1.547 0 1.988l-2.927 1.676-2.83-2.83 2.83-2.51zm-1.212-.694l-2.68 2.68-8.59-9.133 11.27 6.453z"/></svg>
+              <span>
+                <span class="platform-title">Download for Android</span>
+                <span class="platform-meta">Google Play &amp; Direct APK</span>
+              </span>
+            </span>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="flex-shrink:0; opacity:0.65;"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+          </button>
+
+          <button onclick="triggerAppDownload('Sileta for Windows (.exe)')" class="platform-btn">
+            <span class="platform-btn-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 2.9V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.1L11.5 19.75V12.5Z"/></svg>
+              <span>
+                <span class="platform-title">Download for Windows</span>
+                <span class="platform-meta">Windows 10 / 11 &bull; 64-bit</span>
+              </span>
+            </span>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="flex-shrink:0; opacity:0.65;"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+          </button>
+
+          <button onclick="triggerAppDownload('Sileta for macOS (.dmg)')" class="platform-btn">
+            <span class="platform-btn-left">
+              <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <span>
+                <span class="platform-title">Download for macOS</span>
+                <span class="platform-meta">Apple Silicon &amp; Intel</span>
+              </span>
+            </span>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="flex-shrink:0; opacity:0.65;"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+          </button>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-frame">
+            <svg width="112" height="112" style="color:#0A0A0C;" viewBox="0 0 33 33" fill="currentColor" aria-label="QR Code for Sileta Mobile App">
+              <path d="M1 1h9v9H1V1zm2 2v5h5V3H3zm2 2h1v1H5V5zM23 1h9v9h-9V1zm2 2v5h5V3h-5zm2 2h1v1h-1V5zM1 23h9v9H1v-9zm2 2v5h5v-5H3zm2 2h1v1H5v-1z"/>
+              <path d="M12 1h2v3h-2V1zm4 0h3v2h-3V1zm-4 5h4v2h-4V6zm6 0h3v4h-3V6zm-6 4h2v3h-2v-3zm4 2h3v2h-3v-2zM1 12h3v2H1v-2zm5 0h4v3H6v-3zm-5 4h2v4H1v-4zm4 2h3v2H5v-2zm5-2h3v4h-3v-4zm5-1h3v3h-3v-3zm4 0h4v2h-4v-2zm6-3h2v4h-2v-4zm-4 6h3v3h-3v-3zm5 1h3v4h-3v-4zM12 23h2v3h-2v-3zm4 1h3v2h-3v-2zm5-1h2v4h-2v-4zm4 3h3v3h-3v-3zm-13 3h4v3h-4v-3zm6 1h3v2h-3v-2zm5 0h4v2h-4v-2z"/>
+            </svg>
+          </div>
+          <p style="margin:14px 0 0; font-size:13px; font-weight:700; color:#ffffff;">Scan with phone camera</p>
+          <p style="margin:3px 0 0; font-size:11.5px; color:#A1A1AA;">v2.4 &bull; Signed Universal Build</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LOG IN MODAL
+  ========================================================== -->
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="login-modal-card">
+      <button onclick="closeLoginModal()" style="position:absolute; top:18px; right:18px; width:32px; height:32px; border-radius:999px; background:#F4F5F7; color:#52525B; display:flex; align-items:center; justify-content:center;" aria-label="Close login modal">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <h3 class="font-display" style="margin:0; font-size:23px; font-weight:800; color:#0A0A0C;">Log in to Sileta</h3>
+      <p style="margin:6px 0 0; font-size:14px; color:#52525B;">Enter your email to approve sign-in via the Sileta app.</p>
+
+      <form onsubmit="handleLoginSubmit(event)" style="margin-top:20px; display:flex; flex-direction:column; gap:14px;">
+        <input id="loginEmail" type="email" required placeholder="name@email.com" style="width:100%; padding:14px 16px; border-radius:14px; background:#F4F5F7; border:1px solid rgba(10,10,12,0.08); outline:none; font-size:14px; color:#0A0A0C;" />
+        <button type="submit" style="width:100%; padding:14px; border-radius:999px; background:#0A0A0C; color:#ffffff; font-weight:600; font-size:14px;">
+          Continue
+        </button>
+      </form>
+
+      <p style="margin:16px 0 0; font-size:12.5px; text-align:center; color:#71717A;">
+        Don&apos;t have the app yet?
+        <button onclick="closeLoginModal(); openDownloadModal('Sileta app enrollment')" style="font-weight:700; color:#0A0A0C; text-decoration:underline;">Get the App</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT
+  ========================================================== -->
+  <script>
+    function showToast(msg, sub = '') {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(8px)';
+      el.innerHTML = `<p style="margin:0; font-size:13.5px; font-weight:600; color:#ffffff;">${msg}</p>${sub ? `<p style="margin:3px 0 0; font-size:12px; color:#A1A1AA;">${sub}</p>` : ''}`;
+      wrap.appendChild(el);
+      requestAnimationFrame(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      });
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    // Scroll Reveal Observer
+    const revealEls = Array.from(document.querySelectorAll('.reveal-up'));
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.04, rootMargin: '0px 0px -10px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Borderless Navbar + Section-Aware Light/Dark State
+    const siteHeader = document.getElementById('siteHeader');
+    const navBlurLayer = document.getElementById('navBlurLayer');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const lightSections = Array.from(document.querySelectorAll('[data-nav-theme="light"]'));
+
+    let navTicking = false;
+    let lastOverLight = null;
+    let lastScrolled = null;
+
+    function updateHeaderState() {
+      const scrolled = window.scrollY > 24;
+      if (scrolled !== lastScrolled) {
+        navBlurLayer.classList.toggle('is-visible', scrolled);
+        lastScrolled = scrolled;
+      }
+
+      const overLight = lightSections.some(sec => {
+        const rect = sec.getBoundingClientRect();
+        return rect.top <= 36 && rect.bottom >= 36;
+      });
+
+      if (overLight !== lastOverLight) {
+        siteHeader.classList.toggle('over-light', overLight);
+        lastOverLight = overLight;
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!navTicking) {
+        requestAnimationFrame(() => {
+          updateHeaderState();
+          navTicking = false;
+        });
+        navTicking = true;
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateHeaderState, { passive: true });
+    updateHeaderState();
+
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    function closeMobileMenu() { mobileMenu.classList.add('hidden'); }
+
+    // Footer Mobile Accordions
+    function toggleFooterAccordion(listId, iconId) {
+      if (window.innerWidth >= 768) return;
+      const list = document.getElementById(listId);
+      const icon = document.getElementById(iconId);
+      const isCollapsed = list.classList.contains('is-mobile-collapsed');
+      list.classList.toggle('is-mobile-collapsed', !isCollapsed);
+      icon.textContent = isCollapsed ? '−' : '+';
+    }
+
+    // Modals
+    const downloadModal = document.getElementById('downloadModal');
+    const loginModal = document.getElementById('loginModal');
+
+    function openDownloadModal(featureLabel = 'automated settlements') {
+      document.getElementById('modalContextBadge').textContent = `Unlock ${featureLabel}`;
+      downloadModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDownloadModal() {
+      downloadModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function triggerAppDownload(platform) {
+      showToast(`Downloading ${platform}`, 'Verified installer starting now.');
+      setTimeout(closeDownloadModal, 600);
+    }
+
+    function openLoginModal() {
+      loginModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLoginModal() {
+      loginModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      closeLoginModal();
+      showToast('Check your Sileta app', `Approve the sign-in request sent for ${email}.`);
+    }
+
+    downloadModal.addEventListener('click', (e) => {
+      if (e.target === downloadModal) closeDownloadModal();
+    });
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) closeLoginModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDownloadModal();
+        closeLoginModal();
+      }
+    });
+  </script>
+</body>
+</html>
