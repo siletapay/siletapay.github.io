@@ -138,223 +138,169 @@
     .eyebrow-light { color: #A1A1AA; }
 
     /* =====================================================
-       1. BORDERLESS FEATHERED-BLUR NAVBAR
+       1. BORDERLESS FEATHERED-BLUR NAVBAR + SERVICES DROPDOWN
     ===================================================== */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      width: 100%;
-    }
-
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; width: 100%; }
     .nav-feathered-blur {
-      pointer-events: none;
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 92px;
-      opacity: 0;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      pointer-events: none; position: absolute; inset: 0 0 auto 0; height: 92px; opacity: 0;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
       transition: opacity 0.25s ease;
     }
+    .nav-feathered-blur.is-visible { opacity: 1; }
+    .nav-inner { position: relative; z-index: 10; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .nav-left { display: flex; align-items: center; gap: 32px; min-width: 0; }
+    .nav-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.03em; color: #ffffff; flex-shrink: 0; transition: color 0.25s ease; }
+    .nav-links { display: none; align-items: center; gap: 24px; font-size: 13.5px; font-weight: 500; color: rgba(255, 255, 255, 0.82); }
+    .nav-link { transition: color 0.2s ease; }
+    .nav-link:hover { color: #ffffff; }
 
-    .nav-feathered-blur.is-visible {
-      opacity: 1;
-    }
-
-    .nav-inner {
+    /* Services Hover Dropdown */
+    .nav-dropdown {
       position: relative;
-      z-index: 10;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      min-width: 0;
-    }
-
-    .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-      flex-shrink: 0;
-      transition: color 0.25s ease;
     }
-
-    .nav-brand-badge {
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #E4E4E7;
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .nav-links {
-      display: none;
+    .nav-dropdown-trigger {
+      display: inline-flex;
       align-items: center;
-      gap: 24px;
+      gap: 5px;
       font-size: 13.5px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    .nav-link {
+      color: inherit;
+      padding: 8px 0;
       transition: color 0.2s ease;
     }
+    .nav-dropdown-trigger svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0.75;
+      transition: transform 0.25s var(--ease-out-expo), opacity 0.2s ease;
+    }
+    .nav-dropdown:hover .nav-dropdown-trigger,
+    .nav-dropdown:focus-within .nav-dropdown-trigger { color: #ffffff; }
+    .nav-dropdown:hover .nav-dropdown-trigger svg,
+    .nav-dropdown:focus-within .nav-dropdown-trigger svg { transform: rotate(180deg); opacity: 1; }
 
-    .nav-link:hover,
-    .nav-link.is-current {
+    .nav-dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: -12px;
+      padding-top: 8px;
+      width: 248px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.22s var(--ease-out-expo), transform 0.22s var(--ease-out-expo), visibility 0.22s ease;
+      z-index: 60;
+    }
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .nav-dropdown-panel {
+      border-radius: 18px;
+      background: rgba(14, 15, 19, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-dropdown-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease;
+    }
+    .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .nav-dropdown-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
       color: #ffffff;
     }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+    .nav-dropdown-desc {
+      font-size: 11.5px;
+      color: #A1A1AA;
+      line-height: 1.35;
     }
 
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .nav-login-btn {
-      display: none;
-      align-items: center;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.92);
+      display: none; align-items: center; padding: 6px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.92);
       transition: opacity 0.2s ease, color 0.25s ease;
     }
-
-    .nav-login-btn:hover {
-      opacity: 0.78;
-    }
-
+    .nav-login-btn:hover { opacity: 0.78; }
     .nav-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #111216;
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+      background: #ffffff; color: #111216; font-size: 12.5px; font-weight: 600; white-space: nowrap;
       transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.25s ease, color 0.25s ease;
     }
-
-    .nav-cta-btn:hover {
-      opacity: 0.9;
-    }
-
-    .nav-cta-btn svg {
-      width: 14px;
-      height: 14px;
-      transition: transform 0.25s var(--ease-out-expo);
-    }
-
-    .nav-cta-btn:hover svg {
-      transform: translate(2px, -2px);
-    }
-
+    .nav-cta-btn:hover { opacity: 0.9; }
+    .nav-cta-btn svg { width: 14px; height: 14px; transition: transform 0.25s var(--ease-out-expo); }
+    .nav-cta-btn:hover svg { transform: translate(2px, -2px); }
     .mobile-menu-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-      border-radius: 10px;
-      color: #ffffff;
-      transition: background-color 0.2s ease, color 0.25s ease;
+      display: inline-flex; align-items: center; justify-content: center; padding: 6px;
+      border-radius: 10px; color: #ffffff; transition: background-color 0.2s ease, color 0.25s ease;
     }
-
-    .mobile-menu-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
+    .mobile-menu-btn:hover { background: rgba(255, 255, 255, 0.12); }
 
     /* Light-section adaptive navbar state */
     .site-header.over-light .nav-brand { color: #111216; }
-    .site-header.over-light .nav-brand-badge {
-      background: rgba(17, 18, 22, 0.08);
-      border-color: rgba(17, 18, 22, 0.12);
-      color: #111216;
-    }
     .site-header.over-light .nav-links { color: rgba(17, 18, 22, 0.72); }
     .site-header.over-light .nav-link:hover,
-    .site-header.over-light .nav-link.is-current { color: #111216; }
+    .site-header.over-light .nav-dropdown:hover .nav-dropdown-trigger,
+    .site-header.over-light .nav-dropdown:focus-within .nav-dropdown-trigger { color: #111216; }
+    .site-header.over-light .nav-dropdown-panel {
+      background: rgba(255, 255, 255, 0.97);
+      border-color: rgba(10, 10, 12, 0.1);
+      box-shadow: 0 20px 44px rgba(10, 10, 12, 0.14);
+    }
+    .site-header.over-light .nav-dropdown-item:hover { background: #F4F5F7; }
+    .site-header.over-light .nav-dropdown-title { color: #0A0A0C; }
+    .site-header.over-light .nav-dropdown-desc { color: #71717A; }
     .site-header.over-light .nav-login-btn { color: #111216; }
     .site-header.over-light .nav-cta-btn { background: #111216; color: #ffffff; }
     .site-header.over-light .mobile-menu-btn { color: #111216; }
     .site-header.over-light .mobile-menu-btn:hover { background: rgba(17, 18, 22, 0.06); }
 
     .mobile-menu-dropdown {
-      position: relative;
-      z-index: 10;
-      margin: 4px 16px 0;
-      border-radius: 22px;
-      background: rgba(14, 15, 19, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      position: relative; z-index: 10; margin: 4px 16px 0; border-radius: 22px;
+      background: rgba(14, 15, 19, 0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      padding: 12px; display: flex; flex-direction: column; gap: 4px;
     }
-
     .mobile-menu-dropdown a,
     .mobile-menu-dropdown button {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 500;
-      color: #E4E4E7;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      display: block; width: 100%; text-align: left; padding: 10px 14px; border-radius: 14px;
+      font-size: 14px; font-weight: 500; color: #E4E4E7; transition: background-color 0.2s ease, color 0.2s ease;
     }
-
     .mobile-menu-dropdown a:hover,
-    .mobile-menu-dropdown button:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-    }
-
+    .mobile-menu-dropdown button:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+    .mobile-services-btn { display: flex !important; align-items: center; justify-content: space-between; }
+    .mobile-services-sub { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; margin-bottom: 4px; }
+    .mobile-services-sub a { font-size: 13.5px; color: #A1A1AA; padding: 8px 14px; }
     .mobile-menu-dropdown .mobile-login-item {
-      color: #ffffff;
-      font-weight: 600;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      margin-top: 4px;
-      padding-top: 12px;
+      color: #ffffff; font-weight: 600; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 4px; padding-top: 12px;
     }
 
     @media (min-width: 640px) {
       .nav-login-btn { display: inline-flex; }
       .nav-cta-btn { padding: 7px 16px; font-size: 13px; }
     }
-
     @media (min-width: 768px) {
       .nav-links { display: flex; }
       .mobile-menu-btn, .mobile-menu-dropdown { display: none !important; }
@@ -2299,31 +2245,46 @@
 <body>
 
   <!-- =========================================================
-       1. BORDERLESS FEATHERED-BLUR NAVBAR
+       1. BORDERLESS FEATHERED-BLUR NAVBAR (EXACT INDEX PARITY)
   ========================================================== -->
   <header id="siteHeader" class="site-header">
     <div id="navBlurLayer" class="nav-feathered-blur"></div>
 
     <div class="container nav-inner">
       <div class="nav-left">
-        <a href="index.html" class="nav-brand">
-          <span>Sileta</span>
-          <span class="nav-brand-badge">Business</span>
-        </a>
+        <a href="index.html" class="nav-brand">Sileta</a>
 
         <nav class="nav-links">
-          <a href="#overhead" class="nav-link">SaaS &amp; Overhead</a>
-          <a href="#payouts" class="nav-link">Payroll &amp; Vendors</a>
-          <a href="#calculators" class="nav-link">Business Suite</a>
-          <a href="#security" class="nav-link">Treasury Safety</a>
-          <a href="index.html" class="nav-link">Personal</a>
+          <div class="nav-dropdown">
+            <button type="button" class="nav-dropdown-trigger" aria-haspopup="true">
+              <span>Services</span>
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <div class="nav-dropdown-panel">
+                <a href="individual.html" class="nav-dropdown-item" role="menuitem">
+                  <span class="nav-dropdown-title">Individual</span>
+                  <span class="nav-dropdown-desc">Bills, subscriptions &amp; personal auto-pay</span>
+                </a>
+                <a href="business.html" class="nav-dropdown-item" role="menuitem">
+                  <span class="nav-dropdown-title">Business</span>
+                  <span class="nav-dropdown-desc">Payroll, vendors, SaaS &amp; tax reserves</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+          <a href="index.html#payouts" class="nav-link">Payouts</a>
+          <a href="index.html#calculators" class="nav-link">Calculators</a>
+          <a href="index.html#security" class="nav-link">Security</a>
           <a href="about.html" class="nav-link">About</a>
         </nav>
       </div>
 
       <div class="nav-actions">
         <button onclick="openLoginModal()" class="nav-login-btn">Log in</button>
-        <button onclick="openDownloadModal('Sileta Business Console')" class="nav-cta-btn">
+        <button onclick="openDownloadModal('full automated settlements')" class="nav-cta-btn">
           <span>Get the App</span>
           <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
         </button>
@@ -2335,11 +2296,18 @@
 
     <!-- Floating Mobile Dropdown Card -->
     <div id="mobileMenu" class="mobile-menu-dropdown hidden">
-      <a href="#overhead" onclick="closeMobileMenu()">SaaS &amp; Overhead</a>
-      <a href="#payouts" onclick="closeMobileMenu()">Payroll &amp; Vendors</a>
-      <a href="#calculators" onclick="closeMobileMenu()">Business Suite</a>
-      <a href="#security" onclick="closeMobileMenu()">Treasury Safety</a>
-      <a href="index.html" onclick="closeMobileMenu()">Personal</a>
+      <button type="button" id="mobileServicesBtn" onclick="toggleMobileServices()" class="mobile-services-btn" aria-expanded="false">
+        <span>Services</span>
+        <span id="mobileServicesIcon" style="font-size:16px; color:#A1A1AA;">+</span>
+      </button>
+      <div id="mobileServicesSub" class="mobile-services-sub hidden">
+        <a href="individual.html" onclick="closeMobileMenu()">Individual</a>
+        <a href="business.html" onclick="closeMobileMenu()">Business</a>
+      </div>
+      <a href="index.html#how-it-works" onclick="closeMobileMenu()">How It Works</a>
+      <a href="index.html#payouts" onclick="closeMobileMenu()">Payouts</a>
+      <a href="index.html#calculators" onclick="closeMobileMenu()">Calculators</a>
+      <a href="index.html#security" onclick="closeMobileMenu()">Security</a>
       <a href="about.html" onclick="closeMobileMenu()">About</a>
       <button onclick="closeMobileMenu(); openLoginModal()" class="mobile-login-item">Log in</button>
     </div>
@@ -3316,6 +3284,15 @@
 
     mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
     function closeMobileMenu() { mobileMenu.classList.add('hidden'); }
+    function toggleMobileServices() {
+      const sub = document.getElementById('mobileServicesSub');
+      const icon = document.getElementById('mobileServicesIcon');
+      const btn = document.getElementById('mobileServicesBtn');
+      const isHidden = sub.classList.contains('hidden');
+      sub.classList.toggle('hidden', !isHidden);
+      icon.textContent = isHidden ? '−' : '+';
+      if (btn) btn.setAttribute('aria-expanded', String(isHidden));
+    }
 
     // ---------------------------------------------------------
     // FOOTER MOBILE ACCORDIONS
