@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About — Sileta</title>
-  <meta name="description" content="Learn why Sileta was built to put every bill, subscription, tax reserve, and team payout on calm, predictable autopilot." />
+  <meta name="description" content="Learn why Sileta was built to remove financial friction and put every bill, subscription, tax reserve, and team payout on autopilot." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,30 +17,19 @@
       --obsidian: #060608;
       --footer-dark: #0A0A0C;
       --surface-dark: #111216;
+      --surface-dark-2: #16181D;
       --stone-bg: #F4F5F7;
       --ink-dark: #0A0A0C;
       --hairline-dark: rgba(255, 255, 255, 0.09);
       --hairline-light: rgba(10, 10, 12, 0.08);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      background-color: var(--obsidian);
-      scroll-behavior: smooth;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background-color: var(--obsidian); scroll-behavior: smooth; }
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      overflow-x: clip;
+      margin: 0; padding: 0; width: 100%; max-width: 100%;
+      overflow-x: hidden; overflow-x: clip;
     }
-
     body {
       background-color: var(--obsidian);
       color: #ffffff;
@@ -49,736 +38,401 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
+    ::selection { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; padding: 0; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
 
-    ::selection {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-    }
-
-    button, input {
-      font-family: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      padding: 0;
-      color: inherit;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding-left: 16px;
-      padding-right: 16px;
-    }
-
-    .container-narrow {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding-left: 16px;
-      padding-right: 16px;
-    }
-
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+    .container-narrow { width: 100%; max-width: 1152px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
     @media (min-width: 640px) {
-      .container, .container-narrow {
-        padding-left: 32px;
-        padding-right: 32px;
-      }
+      .container, .container-narrow { padding-left: 32px; padding-right: 32px; }
     }
 
     /* Typography */
-    .font-display {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: -0.03em;
-    }
-
-    .font-editorial-italic {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-    }
-
-    .tabular-figures {
-      font-variant-numeric: tabular-nums;
-      font-feature-settings: "tnum" 1;
-    }
-
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin: 0 0 12px;
-    }
-
+    .font-display { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; }
+    .font-editorial-italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+    .tabular-figures { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 12px; }
     .eyebrow-dark { color: #71717A; }
     .eyebrow-light { color: #A1A1AA; }
 
     /* =====================================================
-       1. BORDERLESS FEATHERED-BLUR NAVBAR
+       1. BORDERLESS FEATHERED-BLUR NAVBAR + SERVICES DROPDOWN
     ===================================================== */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      width: 100%;
-    }
-
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; width: 100%; }
     .nav-feathered-blur {
-      pointer-events: none;
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 92px;
-      opacity: 0;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      pointer-events: none; position: absolute; inset: 0 0 auto 0; height: 92px; opacity: 0;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
       transition: opacity 0.25s ease;
     }
-
     .nav-feathered-blur.is-visible { opacity: 1; }
-
-    .nav-inner {
-      position: relative;
-      z-index: 10;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      min-width: 0;
-    }
-
-    .nav-brand {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-      flex-shrink: 0;
-      transition: color 0.25s ease;
-    }
-
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 24px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
+    .nav-inner { position: relative; z-index: 10; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .nav-left { display: flex; align-items: center; gap: 32px; min-width: 0; }
+    .nav-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.03em; color: #ffffff; flex-shrink: 0; transition: color 0.25s ease; }
+    .nav-links { display: none; align-items: center; gap: 24px; font-size: 13.5px; font-weight: 500; color: rgba(255, 255, 255, 0.82); }
     .nav-link { transition: color 0.2s ease; }
     .nav-link:hover, .nav-link.is-active { color: #ffffff; }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 500;
+      color: inherit; padding: 8px 0; transition: color 0.2s ease;
     }
+    .nav-dropdown-trigger svg {
+      width: 13px; height: 13px; opacity: 0.75;
+      transition: transform 0.25s var(--ease-out-expo), opacity 0.2s ease;
+    }
+    .nav-dropdown:hover .nav-dropdown-trigger,
+    .nav-dropdown:focus-within .nav-dropdown-trigger { color: #ffffff; }
+    .nav-dropdown:hover .nav-dropdown-trigger svg,
+    .nav-dropdown:focus-within .nav-dropdown-trigger svg { transform: rotate(180deg); opacity: 1; }
 
+    .nav-dropdown-menu {
+      position: absolute; top: 100%; left: -12px; padding-top: 8px; width: 248px;
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(6px);
+      transition: opacity 0.22s var(--ease-out-expo), transform 0.22s var(--ease-out-expo), visibility 0.22s ease;
+      z-index: 60;
+    }
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
+    }
+    .nav-dropdown-panel {
+      border-radius: 18px; background: rgba(14, 15, 19, 0.96);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.13); box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+      padding: 8px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .nav-dropdown-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; transition: background-color 0.2s ease; }
+    .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .nav-dropdown-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 700; color: #ffffff; }
+    .nav-dropdown-desc { font-size: 11.5px; color: #A1A1AA; line-height: 1.35; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .nav-login-btn {
-      display: none;
-      align-items: center;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.92);
+      display: none; align-items: center; padding: 6px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.92);
       transition: opacity 0.2s ease, color 0.25s ease;
     }
-
     .nav-login-btn:hover { opacity: 0.78; }
-
     .nav-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #111216;
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+      background: #ffffff; color: #111216; font-size: 12.5px; font-weight: 600; white-space: nowrap;
       transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.25s ease, color 0.25s ease;
     }
-
     .nav-cta-btn:hover { opacity: 0.9; }
-    .nav-cta-btn svg {
-      width: 14px;
-      height: 14px;
-      transition: transform 0.25s var(--ease-out-expo);
-    }
+    .nav-cta-btn svg { width: 14px; height: 14px; transition: transform 0.25s var(--ease-out-expo); }
     .nav-cta-btn:hover svg { transform: translate(2px, -2px); }
-
     .mobile-menu-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-      border-radius: 10px;
-      color: #ffffff;
-      transition: background-color 0.2s ease, color 0.25s ease;
+      display: inline-flex; align-items: center; justify-content: center; padding: 6px;
+      border-radius: 10px; color: #ffffff; transition: background-color 0.2s ease, color 0.25s ease;
     }
     .mobile-menu-btn:hover { background: rgba(255, 255, 255, 0.12); }
 
     .site-header.over-light .nav-brand { color: #111216; }
-    .site-header.over-light .nav-links { color: rgba(17, 18, 22, 0.65); }
+    .site-header.over-light .nav-links { color: rgba(17, 18, 22, 0.72); }
     .site-header.over-light .nav-link:hover,
-    .site-header.over-light .nav-link.is-active { color: #111216; }
+    .site-header.over-light .nav-link.is-active,
+    .site-header.over-light .nav-dropdown:hover .nav-dropdown-trigger,
+    .site-header.over-light .nav-dropdown:focus-within .nav-dropdown-trigger { color: #111216; }
+    .site-header.over-light .nav-dropdown-panel {
+      background: rgba(255, 255, 255, 0.97); border-color: rgba(10, 10, 12, 0.1);
+      box-shadow: 0 20px 44px rgba(10, 10, 12, 0.14);
+    }
+    .site-header.over-light .nav-dropdown-item:hover { background: #F4F5F7; }
+    .site-header.over-light .nav-dropdown-title { color: #0A0A0C; }
+    .site-header.over-light .nav-dropdown-desc { color: #71717A; }
     .site-header.over-light .nav-login-btn { color: #111216; }
     .site-header.over-light .nav-cta-btn { background: #111216; color: #ffffff; }
     .site-header.over-light .mobile-menu-btn { color: #111216; }
     .site-header.over-light .mobile-menu-btn:hover { background: rgba(17, 18, 22, 0.06); }
 
     .mobile-menu-dropdown {
-      position: relative;
-      z-index: 10;
-      margin: 4px 16px 0;
-      border-radius: 22px;
-      background: rgba(14, 15, 19, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      position: relative; z-index: 10; margin: 4px 16px 0; border-radius: 22px;
+      background: rgba(14, 15, 19, 0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      padding: 12px; display: flex; flex-direction: column; gap: 4px;
     }
-
     .mobile-menu-dropdown a,
     .mobile-menu-dropdown button {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 500;
-      color: #E4E4E7;
+      display: block; width: 100%; text-align: left; padding: 10px 14px; border-radius: 14px;
+      font-size: 14px; font-weight: 500; color: #E4E4E7; transition: background-color 0.2s ease, color 0.2s ease;
     }
-
     .mobile-menu-dropdown a:hover,
-    .mobile-menu-dropdown button:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-    }
-
+    .mobile-menu-dropdown button:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+    .mobile-services-btn { display: flex !important; align-items: center; justify-content: space-between; }
+    .mobile-services-sub { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; margin-bottom: 4px; }
+    .mobile-services-sub a { font-size: 13.5px; color: #A1A1AA; padding: 8px 14px; }
     .mobile-menu-dropdown .mobile-login-item {
-      color: #ffffff;
-      font-weight: 600;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      margin-top: 4px;
-      padding-top: 12px;
+      color: #ffffff; font-weight: 600; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 4px; padding-top: 12px;
     }
 
     @media (min-width: 640px) {
       .nav-login-btn { display: inline-flex; }
       .nav-cta-btn { padding: 7px 16px; font-size: 13px; }
     }
-
     @media (min-width: 768px) {
       .nav-links { display: flex; }
       .mobile-menu-btn, .mobile-menu-dropdown { display: none !important; }
     }
 
     /* =====================================================
-       SHARED BUTTONS & SECTION SURFACES
+       SHARED SURFACES & BUTTONS
     ===================================================== */
     .btn-pill-white {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 26px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #111216;
-      font-size: 14.5px;
-      font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 26px; border-radius: 999px; background: #ffffff; color: #111216;
+      font-size: 14.5px; font-weight: 600; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
       transition: transform 0.25s var(--ease-out-expo), background-color 0.2s ease;
     }
-
-    .btn-pill-white:hover {
-      background: #F4F4F5;
-      transform: translateY(-1px);
-    }
+    .btn-pill-white:hover { background: #F4F4F5; transform: translateY(-1px); }
 
     .btn-pill-glass {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px 24px;
-      border-radius: 999px;
-      background: rgba(10, 10, 12, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 24px; border-radius: 999px; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff; font-size: 14.5px; font-weight: 600;
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--ease-out-expo);
     }
-
-    .btn-pill-glass:hover {
-      background: rgba(18, 19, 24, 0.8);
-      border-color: rgba(255, 255, 255, 0.36);
-      transform: translateY(-1px);
-    }
+    .btn-pill-glass:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.36); transform: translateY(-1px); }
 
     .section-dark-obsidian {
-      position: relative;
-      width: 100%;
-      padding: 76px 0;
-      background-color: var(--obsidian);
+      position: relative; width: 100%; padding: 80px 0; background-color: var(--obsidian);
       background-image: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, transparent 72%);
-      color: #ffffff;
-      overflow: hidden;
+      color: #ffffff; overflow: hidden;
     }
-
     .section-light-stone {
-      position: relative;
-      width: 100%;
-      padding: 76px 0;
-      background-color: var(--stone-bg);
+      position: relative; width: 100%; padding: 80px 0; background-color: var(--stone-bg);
       background-image:
         radial-gradient(ellipse 90% 55% at 50% 0%, rgba(10, 10, 12, 0.045) 0%, transparent 70%),
         radial-gradient(rgba(10, 10, 12, 0.055) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
-      color: var(--ink-dark);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      border-bottom: 1px solid var(--hairline-light);
-      overflow: hidden;
+      background-size: 100% 100%, 24px 24px; color: var(--ink-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid var(--hairline-light); overflow: hidden;
     }
-
     @media (min-width: 640px) {
-      .section-dark-obsidian,
-      .section-light-stone {
-        padding: 112px 0;
-      }
+      .section-dark-obsidian, .section-light-stone { padding: 112px 0; }
     }
 
-    .section-header-center {
-      max-width: 660px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .section-h2-light {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      font-size: 27px;
-      line-height: 1.09;
-      color: var(--ink-dark);
-    }
-
-    .section-h2-light .font-editorial-italic {
-      color: #3F3F46;
-      font-size: 1.08em;
-    }
-
-    .section-h2-dark {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      font-size: 27px;
-      line-height: 1.09;
-      color: #ffffff;
-    }
-
-    .section-h2-dark .font-editorial-italic {
-      color: #D4D4D8;
-      font-size: 1.08em;
-    }
-
-    @media (min-width: 640px) {
-      .section-h2-light, .section-h2-dark { font-size: 40px; }
-    }
-    @media (min-width: 1024px) {
-      .section-h2-light, .section-h2-dark { font-size: 48px; }
-    }
-
-    .section-sub-light {
-      margin: 14px 0 0;
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: #52525B;
-    }
-
-    .section-sub-dark {
-      margin: 14px 0 0;
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: #A1A1AA;
-    }
-
-    @media (min-width: 640px) {
-      .section-sub-light, .section-sub-dark { font-size: 17px; }
-    }
+    .section-header-center { max-width: 680px; margin: 0 auto; text-align: center; }
+    .section-h2-light { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -0.035em; font-size: 28px; line-height: 1.08; color: var(--ink-dark); }
+    .section-h2-light .font-editorial-italic { color: #3F3F46; font-size: 1.08em; }
+    .section-h2-dark { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -0.035em; font-size: 28px; line-height: 1.08; color: #ffffff; }
+    .section-h2-dark .font-editorial-italic { color: #D4D4D8; font-size: 1.08em; }
+    @media (min-width: 640px) { .section-h2-light, .section-h2-dark { font-size: 42px; } }
+    @media (min-width: 1024px) { .section-h2-light, .section-h2-dark { font-size: 50px; } }
+    .section-sub-light { margin: 14px 0 0; font-size: 15px; line-height: 1.65; color: #52525B; }
+    .section-sub-dark { margin: 14px 0 0; font-size: 15px; line-height: 1.65; color: #A1A1AA; }
+    @media (min-width: 640px) { .section-sub-light, .section-sub-dark { font-size: 17px; } }
 
     /* =====================================================
-       2. ABOUT HERO SECTION
+       2. REVOLUT-STYLE BOLD MISSION HERO + KPI BENTO STRIP
     ===================================================== */
-    .about-hero {
-      position: relative;
-      width: 100%;
-      padding: 120px 0 76px;
+    .rev-about-hero {
+      position: relative; width: 100%; padding: 128px 0 72px;
       background-color: var(--obsidian);
-      background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.06) 0%, transparent 72%);
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% -5%, rgba(255, 255, 255, 0.085) 0%, transparent 65%),
+        radial-gradient(circle at 80% 25%, rgba(129, 140, 248, 0.07) 0%, transparent 45%);
       overflow: hidden;
     }
+    @media (min-width: 640px) { .rev-about-hero { padding: 156px 0 96px; } }
 
-    @media (min-width: 640px) {
-      .about-hero {
-        padding: 148px 0 112px;
-      }
+    .rev-hero-center {
+      max-width: 820px; margin: 0 auto; text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .rev-pill-tag {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px; font-weight: 600; color: #E4E4E7; margin-bottom: 22px;
+    }
+    .rev-pill-dot { width: 6px; height: 6px; border-radius: 999px; background: #34D399; }
+
+    .rev-hero-title {
+      margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      letter-spacing: -0.04em; font-size: 36px; line-height: 1.04; color: #ffffff;
+    }
+    .rev-hero-title .font-editorial-italic { color: #D4D4D8; font-size: 1.08em; }
+    @media (min-width: 640px) { .rev-hero-title { font-size: 56px; } }
+    @media (min-width: 1024px) { .rev-hero-title { font-size: 68px; } }
+
+    .rev-hero-sub {
+      margin: 20px 0 0; max-width: 600px; font-size: 15.5px; line-height: 1.65; color: #A1A1AA;
+    }
+    @media (min-width: 640px) { .rev-hero-sub { font-size: 18px; } }
+
+    .rev-hero-actions {
+      margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
     }
 
-    .about-hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 40px;
-      align-items: center;
+    /* Revolut-style 4-card KPI Mosaic Strip */
+    .rev-stat-strip {
+      margin-top: 56px; display: grid; grid-template-columns: 1fr; gap: 14px;
     }
+    @media (min-width: 640px) { .rev-stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .rev-stat-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
 
-    @media (min-width: 1024px) {
-      .about-hero-grid {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 44px;
-      }
-      .about-hero-copy { grid-column: span 6 / span 6; }
-      .about-hero-card-col { grid-column: span 6 / span 6; }
-    }
-
-    .about-hero-title {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      font-size: 32px;
-      line-height: 1.07;
-      color: #ffffff;
-    }
-
-    .about-hero-title .font-editorial-italic {
-      color: #D4D4D8;
-      font-size: 1.08em;
-    }
-
-    @media (min-width: 640px) { .about-hero-title { font-size: 48px; } }
-    @media (min-width: 1024px) { .about-hero-title { font-size: 54px; } }
-
-    .about-hero-sub {
-      margin: 18px 0 0;
-      max-width: 520px;
-      font-size: 15px;
-      line-height: 1.7;
-      color: #D4D4D8;
-    }
-
-    @media (min-width: 640px) { .about-hero-sub { font-size: 17.5px; } }
-
-    .about-cta-row {
-      margin-top: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .about-cta-row {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-    }
-
-    .manifesto-card {
-      border-radius: 28px;
-      padding: 26px;
-      background: linear-gradient(180deg, #13151A 0%, #0C0D10 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5);
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    @media (min-width: 640px) { .manifesto-card { padding: 34px; } }
-
-    .manifesto-quote {
-      margin: 0;
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 25px;
-      line-height: 1.3;
-      color: #ffffff;
-    }
-
-    @media (min-width: 640px) { .manifesto-quote { font-size: 30px; } }
-
-    .manifesto-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .manifesto-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 13px;
-    }
-
-    /* =====================================================
-       3. OUR STORY + PROOF FIGURES (STONE-MIST LIGHT)
-    ===================================================== */
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    @media (min-width: 1024px) {
-      .story-grid {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 48px;
-      }
-      .story-left { grid-column: span 5 / span 5; }
-      .story-right { grid-column: span 7 / span 7; }
-    }
-
-    .story-prose {
-      margin: 0 0 18px;
-      font-size: 15.5px;
-      line-height: 1.75;
-      color: #3F3F46;
-    }
-
-    .story-prose:last-child { margin-bottom: 0; }
-
-    .stats-grid-light {
-      margin-top: 56px;
-      padding-top: 40px;
-      border-top: 1px solid var(--hairline-light);
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    @media (min-width: 1024px) {
-      .stats-grid-light {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 32px;
-      }
-    }
-
-    .stat-num-light {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 30px;
-      letter-spacing: -0.03em;
-      color: var(--ink-dark);
-    }
-
-    @media (min-width: 640px) { .stat-num-light { font-size: 36px; } }
-
-    .stat-label-light {
-      margin: 6px 0 0;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #52525B;
-    }
-
-    /* =====================================================
-       4. CORE PRINCIPLES (OBSIDIAN DARK)
-    ===================================================== */
-    .pillars-grid {
-      margin-top: 48px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    @media (min-width: 768px) {
-      .pillars-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    .pillar-card {
-      border-radius: 26px;
-      padding: 28px;
-      background: linear-gradient(180deg, #13151A 0%, #0C0D10 100%);
+    .rev-stat-tile {
+      border-radius: 24px; padding: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      transition: border-color 0.3s ease, transform 0.3s var(--ease-out-expo);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      transition: transform 0.3s var(--ease-out-expo), border-color 0.25s ease;
     }
-
-    .pillar-card:hover {
-      border-color: rgba(255, 255, 255, 0.22);
-      transform: translateY(-3px);
+    .rev-stat-tile:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.24); }
+    .rev-stat-val {
+      margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: 34px; letter-spacing: -0.035em; color: #ffffff;
     }
-
-    .pillar-foot {
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #D4D4D8;
+    @media (min-width: 640px) { .rev-stat-val { font-size: 40px; } }
+    .rev-stat-label { margin: 4px 0 0; font-size: 13.5px; color: #A1A1AA; line-height: 1.45; }
+    .rev-stat-badge {
+      display: inline-flex; width: fit-content; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      font-size: 11.5px; font-weight: 600; color: #D4D4D8;
     }
 
     /* =====================================================
-       5. WHO WE SERVE + FINAL CTA (STONE-MIST LIGHT)
+       3. REVOLUT-STYLE BENTO STORY & ARCHITECTURE (STONE-MIST)
     ===================================================== */
-    .audience-grid {
-      margin-top: 44px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
+    .rev-bento-grid {
+      margin-top: 48px; display: grid; grid-template-columns: 1fr; gap: 16px;
     }
-
     @media (min-width: 768px) {
-      .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rev-bento-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+      .bento-span-7 { grid-column: span 7 / span 7; }
+      .bento-span-5 { grid-column: span 5 / span 5; }
+      .bento-span-4 { grid-column: span 4 / span 4; }
+      .bento-span-8 { grid-column: span 8 / span 8; }
     }
 
-    .audience-card {
-      border-radius: 26px;
-      padding: 28px;
-      background: #ffffff;
-      border: 1px solid rgba(10, 10, 12, 0.09);
-      box-shadow: 0 18px 44px rgba(10, 10, 12, 0.05);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
+    .bento-card-white {
+      border-radius: 28px; padding: 28px; background: #ffffff;
+      border: 1px solid rgba(10, 10, 12, 0.08);
+      box-shadow: 0 18px 44px rgba(10, 10, 12, 0.045);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-width: 0;
+      transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+    }
+    .bento-card-white:hover { transform: translateY(-3px); box-shadow: 0 24px 54px rgba(10, 10, 12, 0.08); }
+    @media (min-width: 640px) { .bento-card-white { padding: 36px; } }
+
+    .bento-card-dark {
+      border-radius: 28px; padding: 28px;
+      background: linear-gradient(160deg, #13151B 0%, #090A0D 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09); color: #ffffff;
+      box-shadow: 0 20px 48px rgba(10, 10, 12, 0.14);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-width: 0;
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+    .bento-card-dark:hover { transform: translateY(-3px); }
+    @media (min-width: 640px) { .bento-card-dark { padding: 36px; } }
+
+    .bento-mini-ui {
+      border-radius: 18px; background: #F4F5F7; border: 1px solid rgba(10, 10, 12, 0.06);
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .bento-mini-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px;
+    }
+    .bento-dark-ui {
+      border-radius: 18px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
     }
 
-    @media (min-width: 640px) { .audience-card { padding: 34px; } }
+    /* =====================================================
+       4. REVOLUT-STYLE INTERACTIVE JOURNEY / MILESTONES (DARK)
+    ===================================================== */
+    .timeline-tabs {
+      margin: 40px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1); width: fit-content;
+    }
+    .timeline-tab-btn {
+      padding: 9px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+      color: #A1A1AA; transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .timeline-tab-btn:hover { color: #ffffff; }
+    .timeline-tab-btn.is-active { background: #ffffff; color: #0A0A0C; }
 
-    .audience-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 14px;
-      color: #3F3F46;
+    .timeline-stage {
+      margin-top: 28px; border-radius: 28px; padding: 28px;
+      background: linear-gradient(180deg, #13151A 0%, #0C0D10 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center;
+    }
+    @media (min-width: 640px) { .timeline-stage { padding: 40px; } }
+    @media (min-width: 1024px) {
+      .timeline-stage { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; }
+      .tl-left { grid-column: span 7 / span 7; }
+      .tl-right { grid-column: span 5 / span 5; }
     }
 
-    .audience-list li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .tl-year-big {
+      margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: 44px; letter-spacing: -0.04em; color: #ffffff; line-height: 1;
     }
+    @media (min-width: 640px) { .tl-year-big { font-size: 56px; } }
 
-    .audience-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #0A0A0C;
-      flex-shrink: 0;
+    .tl-metric-card {
+      border-radius: 22px; padding: 22px; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09); display: flex; flex-direction: column; gap: 14px;
+    }
+    .tl-metric-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 13.5px;
+    }
+    .tl-metric-line:last-child { padding-bottom: 0; border-bottom: none; }
+
+    /* =====================================================
+       5. CULTURE PRINCIPLES + FINAL CTA (STONE-MIST)
+    ===================================================== */
+    .culture-grid {
+      margin-top: 48px; display: grid; grid-template-columns: 1fr; gap: 18px;
+    }
+    @media (min-width: 768px) { .culture-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .culture-card {
+      border-radius: 26px; padding: 28px; background: #ffffff;
+      border: 1px solid rgba(10, 10, 12, 0.08);
+      box-shadow: 0 14px 36px rgba(10, 10, 12, 0.04);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+      transition: transform 0.3s var(--ease-out-expo), border-color 0.25s ease;
+    }
+    .culture-card:hover { transform: translateY(-3px); border-color: rgba(10, 10, 12, 0.18); }
+
+    .culture-icon {
+      width: 44px; height: 44px; border-radius: 14px; background: #0A0A0C; color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
     }
 
     .about-cta-banner {
-      margin-top: 56px;
-      border-radius: 28px;
-      background: #0A0A0C;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #ffffff;
-      padding: 32px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      align-items: flex-start;
-      justify-content: space-between;
+      margin-top: 64px; border-radius: 28px; background: #0A0A0C;
+      border: 1px solid rgba(255, 255, 255, 0.09); color: #ffffff;
+      padding: 32px 24px; display: flex; flex-direction: column; gap: 24px;
+      align-items: flex-start; justify-content: space-between;
     }
-
-    @media (min-width: 640px) {
-      .about-cta-banner { padding: 48px; }
-    }
-
+    @media (min-width: 640px) { .about-cta-banner { padding: 48px 52px; } }
     @media (min-width: 1024px) {
-      .about-cta-banner {
-        flex-direction: row;
-        align-items: center;
-      }
+      .about-cta-banner { flex-direction: row; align-items: center; }
     }
 
     /* =====================================================
        6. FOOTER + FLOWING SILK WAVE
     ===================================================== */
-    .site-footer {
-      position: relative;
-      width: 100%;
-      background-color: var(--footer-dark);
-      color: #ffffff;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 56px 0 0;
-      overflow: hidden;
-    }
-
+    .site-footer { position: relative; width: 100%; background-color: var(--footer-dark); color: #ffffff; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 56px 0 0; overflow: hidden; }
     @media (min-width: 640px) { .site-footer { padding: 76px 0 0; } }
-
-    .footer-top-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      padding-bottom: 42px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
+    .footer-top-grid { display: grid; grid-template-columns: 1fr; gap: 32px; padding-bottom: 42px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     @media (min-width: 768px) {
-      .footer-top-grid {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 32px;
-        padding-bottom: 52px;
-      }
+      .footer-top-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; padding-bottom: 52px; }
       .foot-col-brand { grid-column: span 6 / span 6; }
       .foot-col-care { grid-column: span 3 / span 3; border-top: none !important; padding-top: 0 !important; }
       .foot-col-quick { grid-column: span 3 / span 3; border-top: none !important; border-bottom: none !important; padding: 0 !important; }
       .foot-col-cta { grid-column: span 12 / span 12; }
     }
-
     @media (min-width: 1024px) {
       .footer-top-grid { gap: 40px; }
       .foot-col-brand { grid-column: span 3 / span 3; }
@@ -786,407 +440,79 @@
       .foot-col-quick { grid-column: span 3 / span 3; }
       .foot-col-cta { grid-column: span 4 / span 4; }
     }
-
-    .footer-wordmark-brand {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 22px;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-    }
-
-    .footer-socials {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-top: 6px;
-    }
-
-    .social-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #A1A1AA;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .social-circle:hover {
-      border-color: rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-    }
-
-    .footer-acc-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-    }
-
-    .footer-col-heading {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .footer-list {
-      margin: 14px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 14px;
-      color: #A1A1AA;
-    }
-
+    .footer-wordmark-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; color: #ffffff; }
+    .footer-socials { display: flex; align-items: center; gap: 10px; padding-top: 6px; }
+    .social-circle { width: 34px; height: 34px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); display: flex; align-items: center; justify-content: center; color: #A1A1AA; transition: border-color 0.2s ease, color 0.2s ease; }
+    .social-circle:hover { border-color: rgba(255, 255, 255, 0.45); color: #ffffff; }
+    .footer-acc-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; }
+    .footer-col-heading { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #ffffff; }
+    .footer-list { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #A1A1AA; }
     .footer-list.is-mobile-collapsed { display: none; }
-
-    @media (min-width: 768px) {
-      .footer-acc-btn { cursor: default; }
-      .footer-acc-plus { display: none; }
-      .footer-list.is-mobile-collapsed { display: flex; }
-    }
-
-    .footer-list a:hover,
-    .footer-list button:hover {
-      color: #ffffff;
-    }
-
-    .footer-cta-card {
-      border-radius: 18px;
-      background: #141416;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    @media (min-width: 768px) { .footer-acc-btn { cursor: default; } .footer-acc-plus { display: none; } .footer-list.is-mobile-collapsed { display: flex; } }
+    .footer-list a:hover, .footer-list button:hover { color: #ffffff; }
+    .footer-cta-card { border-radius: 18px; background: #141416; border: 1px solid rgba(255, 255, 255, 0.08); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
     .footer-cta-btn {
-      width: 100%;
-      padding: 14px 20px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #0A0A0C;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 12.5px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background-color 0.2s ease;
+      width: 100%; padding: 14px 20px; border-radius: 999px; background: #ffffff; color: #0A0A0C;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 12.5px; letter-spacing: 0.04em;
+      text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.2s ease;
     }
-
     .footer-cta-btn:hover { background: #E4E4E7; }
-
-    .footer-wave-stage {
-      position: relative;
-      width: 100%;
-      margin-top: 22px;
-      padding-bottom: 24px;
-    }
-
-    .footer-wave-bg {
-      position: relative;
-      width: 100%;
-      height: 112px;
-      overflow: hidden;
-      pointer-events: none;
-      user-select: none;
-    }
-
+    .footer-wave-stage { position: relative; width: 100%; margin-top: 22px; padding-bottom: 24px; }
+    .footer-wave-bg { position: relative; width: 100%; height: 112px; overflow: hidden; pointer-events: none; user-select: none; }
     @media (min-width: 640px) { .footer-wave-bg { height: 156px; } }
-
-    @keyframes waveDriftSlow {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(-2.5%, 4px, 0); }
-    }
-
-    @keyframes waveDriftReverse {
-      0%, 100% { transform: translate3d(-2%, 0, 0); }
-      50% { transform: translate3d(0.5%, -3px, 0); }
-    }
-
-    .wave-layer-1 {
-      width: 106%;
-      height: 100%;
-      animation: waveDriftSlow 14s ease-in-out infinite;
-    }
-
-    .wave-layer-2 {
-      position: absolute;
-      inset: 0;
-      width: 106%;
-      height: 100%;
-      animation: waveDriftReverse 18s ease-in-out infinite;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .wave-layer-1, .wave-layer-2 { animation: none; }
-    }
-
-    .footer-bottom-row {
-      position: relative;
-      z-index: 2;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      font-size: 12px;
-      color: #71717A;
-      text-align: center;
-    }
-
-    @media (min-width: 640px) {
-      .footer-bottom-row {
-        flex-direction: row;
-        text-align: left;
-      }
-    }
-
-    .footer-legal-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px 20px;
-    }
-
-    .footer-legal-links button:hover,
-    .footer-legal-links a:hover { color: #E4E4E7; }
+    @keyframes waveDriftSlow { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(-2.5%, 4px, 0); } }
+    @keyframes waveDriftReverse { 0%, 100% { transform: translate3d(-2%, 0, 0); } 50% { transform: translate3d(0.5%, -3px, 0); } }
+    .wave-layer-1 { width: 106%; height: 100%; animation: waveDriftSlow 14s ease-in-out infinite; will-change: transform; }
+    .wave-layer-2 { position: absolute; inset: 0; width: 106%; height: 100%; animation: waveDriftReverse 18s ease-in-out infinite; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) { .wave-layer-1, .wave-layer-2 { animation: none; } }
+    .footer-bottom-row { position: relative; z-index: 2; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.06); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px; font-size: 12px; color: #71717A; text-align: center; }
+    @media (min-width: 640px) { .footer-bottom-row { flex-direction: row; text-align: left; } }
+    .footer-legal-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; }
+    .footer-legal-links button:hover, .footer-legal-links a:hover { color: #E4E4E7; }
 
     /* =====================================================
        MODALS & ANIMATIONS
     ===================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(6, 6, 8, 0.8);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .app-modal-card {
-      position: relative;
-      width: 100%;
-      max-width: 640px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-radius: 28px;
-      background: linear-gradient(180deg, #14161B 0%, #0A0B0E 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      padding: 24px;
-      color: #ffffff;
-      animation: modalPop 0.28s var(--ease-out-expo);
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(6, 6, 8, 0.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .app-modal-card { position: relative; width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto; border-radius: 28px; background: linear-gradient(180deg, #14161B 0%, #0A0B0E 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 36px 90px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12); padding: 24px; color: #ffffff; animation: modalPop 0.28s var(--ease-out-expo); }
     @media (min-width: 640px) { .app-modal-card { padding: 34px; } }
-
-    .modal-close-btn {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #D4D4D8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-close-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-    }
-
-    .app-modal-badge-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding-right: 40px;
-    }
-
-    .sileta-monogram {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: #ffffff;
-      color: #0A0A0C;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 17px;
-      flex-shrink: 0;
-    }
-
-    .app-modal-context {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      font-size: 12px;
-      font-weight: 600;
-      color: #E4E4E7;
-    }
-
-    .app-modal-grid {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    @media (min-width: 640px) {
-      .app-modal-grid { grid-template-columns: 7fr 5fr; }
-    }
-
+    .modal-close-btn { position: absolute; top: 18px; right: 18px; width: 34px; height: 34px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); color: #D4D4D8; display: flex; align-items: center; justify-content: center; transition: background-color 0.2s ease, color 0.2s ease; }
+    .modal-close-btn:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .app-modal-badge-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-right: 40px; }
+    .sileta-monogram { width: 40px; height: 40px; border-radius: 12px; background: #ffffff; color: #0A0A0C; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 17px; flex-shrink: 0; }
+    .app-modal-context { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.11); font-size: 12px; font-weight: 600; color: #E4E4E7; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .app-modal-grid { margin-top: 24px; display: grid; grid-template-columns: 1fr; gap: 18px; align-items: stretch; }
+    @media (min-width: 640px) { .app-modal-grid { grid-template-columns: 7fr 5fr; } }
     .platform-list { display: flex; flex-direction: column; gap: 10px; }
-
-    .platform-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .platform-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.28);
-      transform: translateY(-1px);
-    }
-
-    .platform-btn.is-primary {
-      background: #ffffff;
-      border-color: #ffffff;
-      color: #0A0A0C;
-    }
-
+    .platform-btn { width: 100%; padding: 12px 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+    .platform-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+    .platform-btn.is-primary { background: #ffffff; border-color: #ffffff; color: #0A0A0C; }
     .platform-btn.is-primary:hover { background: #E4E4E7; }
-
     .platform-btn-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .platform-title { display: block; font-size: 13.5px; font-weight: 700; }
     .platform-meta { display: block; font-size: 11.5px; opacity: 0.72; }
+    .qr-card { border-radius: 20px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .qr-frame { padding: 12px; border-radius: 16px; background: #ffffff; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); }
+    .login-modal-card { position: relative; width: 100%; max-width: 420px; border-radius: 26px; background: #ffffff; color: #0A0A0C; padding: 28px; box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6); animation: modalPop 0.28s var(--ease-out-expo); }
 
-    .qr-card {
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .qr-frame {
-      padding: 12px;
-      border-radius: 16px;
-      background: #ffffff;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-    }
-
-    .login-modal-card {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 26px;
-      background: #ffffff;
-      color: #0A0A0C;
-      padding: 28px;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
-      animation: modalPop 0.28s var(--ease-out-expo);
-    }
-
-    @keyframes heroFadeUp {
-      0% { opacity: 0; transform: translate3d(0, 22px, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.96) translate3d(0, 12px, 0); }
-      to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
-    }
-
+    @keyframes heroFadeUp { 0% { opacity: 0; transform: translate3d(0, 22px, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.96) translate3d(0, 12px, 0); } to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); } }
+    @keyframes tabFadeIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    .tab-animate { animation: tabFadeIn 0.35s var(--ease-out-expo); }
     .hero-anim-1 { animation: heroFadeUp 0.75s var(--ease-out-expo) 0.04s both; }
     .hero-anim-2 { animation: heroFadeUp 0.75s var(--ease-out-expo) 0.12s both; }
     .hero-anim-3 { animation: heroFadeUp 0.75s var(--ease-out-expo) 0.2s both; }
     .hero-anim-4 { animation: heroFadeUp 0.8s var(--ease-out-expo) 0.26s both; }
-
-    .reveal-up {
-      opacity: 0;
-      transform: translate3d(0, 22px, 0);
-      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
-    }
-
-    .reveal-up.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .toast-wrap {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 320px;
-      width: calc(100% - 40px);
-      pointer-events: none;
-    }
-
-    .toast-item {
-      pointer-events: auto;
-      border-radius: 16px;
-      background: rgba(14, 15, 19, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 14px 16px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-      transition: transform 0.28s ease, opacity 0.28s ease;
-    }
+    .reveal-up { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo); }
+    .reveal-up.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+    .toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 120; display: flex; flex-direction: column; gap: 8px; max-width: 320px; width: calc(100% - 40px); pointer-events: none; }
+    .toast-item { pointer-events: auto; border-radius: 16px; background: rgba(14, 15, 19, 0.96); border: 1px solid rgba(255, 255, 255, 0.16); padding: 14px 16px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55); transition: transform 0.28s ease, opacity 0.28s ease; }
   </style>
 </head>
 <body>
 
   <!-- =========================================================
-       1. BORDERLESS FEATHERED-BLUR NAVBAR
+       1. BORDERLESS FEATHERED-BLUR NAVBAR (EXACT INDEX PARITY)
   ========================================================== -->
   <header id="siteHeader" class="site-header">
     <div id="navBlurLayer" class="nav-feathered-blur"></div>
@@ -1196,6 +522,25 @@
         <a href="index.html" class="nav-brand">Sileta</a>
 
         <nav class="nav-links">
+          <div class="nav-dropdown">
+            <button type="button" class="nav-dropdown-trigger" aria-haspopup="true">
+              <span>Services</span>
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <div class="nav-dropdown-panel">
+                <a href="individual.html" class="nav-dropdown-item" role="menuitem">
+                  <span class="nav-dropdown-title">Individual</span>
+                  <span class="nav-dropdown-desc">Bills, subscriptions &amp; personal auto-pay</span>
+                </a>
+                <a href="business.html" class="nav-dropdown-item" role="menuitem">
+                  <span class="nav-dropdown-title">Business</span>
+                  <span class="nav-dropdown-desc">Payroll, vendors, SaaS &amp; tax reserves</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
           <a href="index.html#how-it-works" class="nav-link">How It Works</a>
           <a href="index.html#payouts" class="nav-link">Payouts</a>
           <a href="index.html#calculators" class="nav-link">Calculators</a>
@@ -1216,7 +561,16 @@
       </div>
     </div>
 
+    <!-- Floating Mobile Dropdown Card -->
     <div id="mobileMenu" class="mobile-menu-dropdown hidden">
+      <button type="button" id="mobileServicesBtn" onclick="toggleMobileServices()" class="mobile-services-btn" aria-expanded="false">
+        <span>Services</span>
+        <span id="mobileServicesIcon" style="font-size:16px; color:#A1A1AA;">+</span>
+      </button>
+      <div id="mobileServicesSub" class="mobile-services-sub hidden">
+        <a href="individual.html" onclick="closeMobileMenu()">Individual</a>
+        <a href="business.html" onclick="closeMobileMenu()">Business</a>
+      </div>
       <a href="index.html#how-it-works" onclick="closeMobileMenu()">How It Works</a>
       <a href="index.html#payouts" onclick="closeMobileMenu()">Payouts</a>
       <a href="index.html#calculators" onclick="closeMobileMenu()">Calculators</a>
@@ -1227,60 +581,66 @@
   </header>
 
   <!-- =========================================================
-       2. ABOUT HERO SECTION
+       2. REVOLUT-STYLE EDITORIAL HERO + KPI STRIP
   ========================================================== -->
-  <section class="about-hero">
+  <section class="rev-about-hero">
     <div class="container">
-      <div class="about-hero-grid">
-        <div class="about-hero-copy">
-          <p class="eyebrow eyebrow-light hero-anim-1">About Sileta</p>
-          <h1 class="about-hero-title hero-anim-1">
-            Built so you never think about <span class="font-editorial-italic">due dates</span> again.
-          </h1>
-          <p class="about-hero-sub hero-anim-2">
-            Our mission is to build the cleanest, most effortless automated financial engine for everyday bills, tax reserves, and team payouts—so your time goes back into living and building.
-          </p>
+      <div class="rev-hero-center">
+        <div class="rev-pill-tag hero-anim-1">
+          <span class="rev-pill-dot"></span>
+          <span>About Sileta &bull; Financial Super-Autopilot</span>
+        </div>
 
-          <div class="about-cta-row hero-anim-3">
-            <button onclick="openDownloadModal('Sileta Autopilot')" class="btn-pill-white">
-              <span>Download Sileta</span>
-              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
-            </button>
-            <a href="#story" class="btn-pill-glass">
-              <span>Read Our Story</span>
-            </a>
+        <h1 class="rev-hero-title hero-anim-1">
+          One app. Zero due dates. Total <span class="font-editorial-italic">autopilot.</span>
+        </h1>
+
+        <p class="rev-hero-sub hero-anim-2">
+          We’re replacing scattered bank logins, late fees, and manual payout days with one intelligent financial engine—built for everyday life and fast-moving teams.
+        </p>
+
+        <div class="rev-hero-actions hero-anim-3">
+          <button onclick="openDownloadModal('Sileta Autopilot')" class="btn-pill-white">
+            <span>Get Sileta</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+          <a href="#mission-bento" class="btn-pill-glass">
+            <span>Explore our mission</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Revolut-style Bold KPI Bento Strip -->
+      <div class="rev-stat-strip hero-anim-4 tabular-figures">
+        <div class="rev-stat-tile">
+          <span class="rev-stat-badge">Active Scale</span>
+          <div>
+            <p class="rev-stat-val">142K+</p>
+            <p class="rev-stat-label">Households &amp; teams running on Sileta autopilot</p>
           </div>
         </div>
 
-        <div class="about-hero-card-col hero-anim-4">
-          <div class="manifesto-card">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-              <span style="font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#A1A1AA;">
-                Our Guiding Rule
-              </span>
-              <span style="padding:5px 11px; border-radius:999px; background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.28); color:#34D399; font-size:11.5px; font-weight:600;">
-                Est. 2024 &bull; Sileta Financial
-              </span>
-            </div>
+        <div class="rev-stat-tile">
+          <span class="rev-stat-badge">Annual Volume</span>
+          <div>
+            <p class="rev-stat-val">$420M+</p>
+            <p class="rev-stat-label">Subscriptions, rent, taxes &amp; payroll settled yearly</p>
+          </div>
+        </div>
 
-            <blockquote class="manifesto-quote">
-              &ldquo;Financial software should feel like quiet infrastructure—invisible when life is busy, and completely transparent when you check in.&rdquo;
-            </blockquote>
+        <div class="rev-stat-tile">
+          <span class="rev-stat-badge">Reliability</span>
+          <div>
+            <p class="rev-stat-val">99.98%</p>
+            <p class="rev-stat-label">On-time clearing accuracy across every bill rail</p>
+          </div>
+        </div>
 
-            <div class="manifesto-rows tabular-figures">
-              <div class="manifesto-row">
-                <span style="color:#E4E4E7; font-weight:600;">1. Connect &amp; Consolidate</span>
-                <span style="color:#A1A1AA;">Under 60 seconds</span>
-              </div>
-              <div class="manifesto-row">
-                <span style="color:#E4E4E7; font-weight:600;">2. Auto-Reserve Taxes &amp; Rent</span>
-                <span style="color:#A1A1AA;">Isolated per deposit</span>
-              </div>
-              <div class="manifesto-row">
-                <span style="color:#E4E4E7; font-weight:600;">3. Instant Team &amp; Bill Clearing</span>
-                <span style="color:#34D399; font-weight:600;">99.98% On-Time</span>
-              </div>
-            </div>
+        <div class="rev-stat-tile">
+          <span class="rev-stat-badge">Speed</span>
+          <div>
+            <p class="rev-stat-val">&lt; 60s</p>
+            <p class="rev-stat-label">To connect an account and automate your first rule</p>
           </div>
         </div>
       </div>
@@ -1288,165 +648,216 @@
   </section>
 
   <!-- =========================================================
-       3. OUR STORY + METRICS (STONE-MIST LIGHT)
+       3. REVOLUT-STYLE BENTO STORY & PRODUCT VISION (LIGHT)
   ========================================================== -->
-  <section id="story" data-nav-theme="light" class="section-light-stone">
-    <div class="container-narrow">
-      <div class="story-grid">
-        <div class="reveal-up story-left">
-          <p class="eyebrow eyebrow-dark">Why We Started</p>
-          <h2 class="section-h2-light">
-            The problem wasn&apos;t your budget—it was the <span class="font-editorial-italic">friction.</span>
-          </h2>
-        </div>
-
-        <div class="reveal-up story-right" style="transition-delay: 90ms;">
-          <p class="story-prose">
-            Most people spend hours every month juggling a dozen separate logins—checking when Netflix renews, remembering municipal water and electricity cutoffs, manually wiring rent on the first, and hoping enough was set aside before tax season arrives.
-          </p>
-          <p class="story-prose">
-            For small business owners and lean teams, that friction multiplies. Calculating break-even numbers in scattered spreadsheets while manually paying contractors one by one leaves zero room for calm focus.
-          </p>
-          <p class="story-prose">
-            We built <strong>Sileta</strong> to replace that chaos with one quiet, predictable monthly rhythm. Connect your bills, subscriptions, tax rules, and team links once—and let Sileta settle every obligation accurately, on time, and strictly under your control.
-          </p>
-        </div>
-      </div>
-
-      <div class="reveal-up stats-grid-light tabular-figures" style="transition-delay: 140ms;">
-        <div>
-          <p class="stat-num-light">142,000+</p>
-          <p class="stat-label-light">Households &amp; teams automated on Sileta</p>
-        </div>
-        <div>
-          <p class="stat-num-light">$420M+</p>
-          <p class="stat-label-light">Bills, rent &amp; team payouts settled yearly</p>
-        </div>
-        <div>
-          <p class="stat-num-light">&lt; 60 sec</p>
-          <p class="stat-label-light">Average setup time for a new autopilot rule</p>
-        </div>
-        <div>
-          <p class="stat-num-light">99.98%</p>
-          <p class="stat-label-light">On-time clearing accuracy across all rails</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       4. CORE PRINCIPLES (OBSIDIAN DARK)
-  ========================================================== -->
-  <section class="section-dark-obsidian">
+  <section id="mission-bento" data-nav-theme="light" class="section-light-stone">
     <div class="container">
       <div class="reveal-up section-header-center">
-        <p class="eyebrow eyebrow-light">How We Think</p>
-        <h2 class="section-h2-dark">
-          Three principles behind every <span class="font-editorial-italic">transaction.</span>
+        <p class="eyebrow eyebrow-dark">Our Mission</p>
+        <h2 class="section-h2-light">
+          Removing the friction from <span class="font-editorial-italic">every</span> payment.
         </h2>
-        <p class="section-sub-dark">
-          Automation only works when you trust both the math and the custody protecting your money.
+        <p class="section-sub-light">
+          Money shouldn’t demand your calendar. Sileta turns fragmented obligations into one calm, transparent monthly cadence.
         </p>
       </div>
 
-      <div class="pillars-grid">
-        <div class="reveal-up pillar-card" style="transition-delay: 60ms;">
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <span style="font-size:12px; font-weight:600; color:#71717A; letter-spacing:0.04em;">01 / ZERO MENTAL LOAD</span>
-            <h3 class="font-display" style="margin:0; font-size:21px; font-weight:700; color:#ffffff;">One predictable cadence</h3>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A1A1AA;">
-              Instead of twenty scattered card alerts across the month, Sileta bundles streaming, utilities, rent, and recurring tools into one clean monthly statement.
+      <div class="rev-bento-grid">
+        <!-- Wide Story Card -->
+        <div class="reveal-up bento-card-white bento-span-7" style="transition-delay: 60ms;">
+          <div>
+            <span class="eyebrow eyebrow-dark" style="display:block; margin-bottom:10px;">Why we started</span>
+            <h3 class="font-display" style="margin:0; font-size:26px; font-weight:800; line-height:1.15; color:#0A0A0C;">
+              You shouldn&apos;t need twelve logins just to stay on time.
+            </h3>
+            <p style="margin:14px 0 0; font-size:15px; line-height:1.7; color:#52525B;">
+              Between streaming renewals, municipal power and water meters, rent transfers, tax set-asides, and contractor invoices, modern money creates constant background noise. We built Sileta so you set your rules once—and never chase a due date again.
             </p>
           </div>
-          <div class="pillar-foot">Unified Bill &amp; Subscription Ledger</div>
+
+          <div class="bento-mini-ui tabular-figures">
+            <div class="bento-mini-row">
+              <span style="font-weight:700; color:#0A0A0C;">Consolidated Monthly Ledger</span>
+              <span style="padding:3px 9px; border-radius:999px; background:#0A0A0C; color:#ffffff; font-size:11px; font-weight:600;">1 Payment</span>
+            </div>
+            <div class="bento-mini-row" style="color:#52525B;">
+              <span>Netflix, Spotify, Electricity, Rent &amp; Taxes</span>
+              <span style="font-weight:700; color:#15803D;">All Auto-Settled ✓</span>
+            </div>
+          </div>
         </div>
 
-        <div class="reveal-up pillar-card" style="transition-delay: 120ms;">
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <span style="font-size:12px; font-weight:600; color:#71717A; letter-spacing:0.04em;">02 / BUILT-IN CLARITY</span>
-            <h3 class="font-display" style="margin:0; font-size:21px; font-weight:700; color:#ffffff;">No blind spots</h3>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A1A1AA;">
-              Live expenditure tracking, break-even modeling, unit fixed cost math, and automated 22% tax reserves live directly beside your settlements.
+        <!-- Contrast Dark Bento Card -->
+        <div class="reveal-up bento-card-dark bento-span-5" style="transition-delay: 110ms;">
+          <div>
+            <span class="eyebrow eyebrow-light" style="display:block; margin-bottom:10px;">Built-in Intelligence</span>
+            <h3 class="font-display" style="margin:0; font-size:24px; font-weight:800; line-height:1.18; color:#ffffff;">
+              Real-time math next to your money.
+            </h3>
+            <p style="margin:12px 0 0; font-size:14.5px; line-height:1.65; color:#A1A1AA;">
+              No exported CSVs. Sileta computes monthly burn, break-even targets, unit fixed cost, and a 22% tax reserve automatically.
             </p>
           </div>
-          <div class="pillar-foot">Real-Time Financial Calculators</div>
+
+          <div class="bento-dark-ui tabular-figures">
+            <div class="bento-mini-row">
+              <span style="color:#A1A1AA;">Auto-Tax Vault (22%)</span>
+              <span style="font-weight:700; color:#34D399;">Isolated per deposit</span>
+            </div>
+            <div class="bento-mini-row">
+              <span style="color:#A1A1AA;">Instant Kill-Switch</span>
+              <span style="font-weight:700; color:#ffffff;">1-Tap Freeze</span>
+            </div>
+          </div>
         </div>
 
-        <div class="reveal-up pillar-card" style="transition-delay: 180ms;">
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <span style="font-size:12px; font-weight:600; color:#71717A; letter-spacing:0.04em;">03 / ALWAYS YOUR CALL</span>
-            <h3 class="font-display" style="margin:0; font-size:21px; font-weight:700; color:#ffffff;">Authority in one tap</h3>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A1A1AA;">
-              True automation never traps you. Pause any subscription, edit a team payout, or trigger our instant kill-switch at any second with AES-256 vault security.
+        <!-- Bottom Left Bento -->
+        <div class="reveal-up bento-card-white bento-span-5" style="transition-delay: 140ms;">
+          <div>
+            <span class="eyebrow eyebrow-dark" style="display:block; margin-bottom:10px;">For Individuals</span>
+            <h3 class="font-display" style="margin:0; font-size:23px; font-weight:800; color:#0A0A0C;">
+              Everyday bills on silent rails.
+            </h3>
+            <p style="margin:10px 0 0; font-size:14.5px; line-height:1.65; color:#52525B;">
+              Sync subscriptions, utilities, rent, and recurring family transfers into one predictable cycle you control in seconds.
             </p>
           </div>
-          <div class="pillar-foot">256-Bit Encryption &amp; Kill-Switch</div>
+          <a href="individual.html" style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; color:#0A0A0C;">
+            <span>Explore Individual</span>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Bottom Right Bento -->
+        <div class="reveal-up bento-card-white bento-span-7" style="transition-delay: 180ms;">
+          <div>
+            <span class="eyebrow eyebrow-dark" style="display:block; margin-bottom:10px;">For Teams &amp; Founders</span>
+            <h3 class="font-display" style="margin:0; font-size:23px; font-weight:800; color:#0A0A0C;">
+              Pay one partner or an entire team with a single link.
+            </h3>
+            <p style="margin:10px 0 0; font-size:14.5px; line-height:1.65; color:#52525B;">
+              Share your Sileta team sign-up link—contractors enter their own payout details, and Sileta settles payroll, SaaS tools, and tax vaults on schedule every month.
+            </p>
+          </div>
+          <a href="business.html" style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; color:#0A0A0C;">
+            <span>Explore Business</span>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       5. WHO WE SERVE + CTA BANNER (STONE-MIST LIGHT)
+       4. REVOLUT-STYLE INTERACTIVE MILESTONES (DARK)
+  ========================================================== -->
+  <section class="section-dark-obsidian">
+    <div class="container-narrow">
+      <div class="reveal-up section-header-center">
+        <p class="eyebrow eyebrow-light">Our Story So Far</p>
+        <h2 class="section-h2-dark">
+          From a single bill rule to <span class="font-editorial-italic">global</span> autopilot.
+        </h2>
+        <p class="section-sub-dark">
+          How Sileta evolved into the unified settlement layer for households and growing businesses.
+        </p>
+      </div>
+
+      <div class="reveal-up" style="transition-delay: 80ms;">
+        <div class="timeline-tabs" role="tablist" aria-label="Company milestones">
+          <button type="button" onclick="selectMilestone('2024', this)" class="timeline-tab-btn is-active" role="tab">2024 &bull; Launch</button>
+          <button type="button" onclick="selectMilestone('2025', this)" class="timeline-tab-btn" role="tab">2025 &bull; Tax &amp; Teams</button>
+          <button type="button" onclick="selectMilestone('2026', this)" class="timeline-tab-btn" role="tab">2026 &bull; Scale</button>
+          <button type="button" onclick="selectMilestone('next', this)" class="timeline-tab-btn" role="tab">What&apos;s Next</button>
+        </div>
+
+        <div id="timelineStage" class="timeline-stage tab-animate">
+          <div class="tl-left">
+            <p id="tlYear" class="tl-year-big tabular-figures">2024</p>
+            <h3 id="tlTitle" class="font-display" style="margin:14px 0 0; font-size:24px; font-weight:700; color:#ffffff;">
+              Born to eliminate manual bill days.
+            </h3>
+            <p id="tlBody" style="margin:12px 0 0; font-size:15px; line-height:1.7; color:#A1A1AA;">
+              Sileta launched with a simple promise: combine scattered streaming subscriptions, municipal utilities, and rent into one predictable monthly settlement—backed by AES-256 vault security.
+            </p>
+          </div>
+
+          <div class="tl-right">
+            <div id="tlMetrics" class="tl-metric-card tabular-figures">
+              <div class="tl-metric-line"><span style="color:#A1A1AA;">First milestone</span><span style="color:#ffffff; font-weight:700;">10,000 automated rules</span></div>
+              <div class="tl-metric-line"><span style="color:#A1A1AA;">Core release</span><span style="color:#ffffff; font-weight:700;">Unified Bill Ledger</span></div>
+              <div class="tl-metric-line"><span style="color:#A1A1AA;">Security standard</span><span style="color:#34D399; font-weight:700;">AES-256 + 1-Tap Freeze</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. CULTURE PRINCIPLES + FINAL CTA BANNER (STONE-MIST)
   ========================================================== -->
   <section data-nav-theme="light" class="section-light-stone">
     <div class="container">
       <div class="reveal-up section-header-center">
-        <p class="eyebrow eyebrow-dark">Built For Modern Life &amp; Work</p>
+        <p class="eyebrow eyebrow-dark">Our Principles</p>
         <h2 class="section-h2-light">
-          Designed for households and <span class="font-editorial-italic">growing teams.</span>
+          How we build at <span class="font-editorial-italic">Sileta.</span>
         </h2>
+        <p class="section-sub-light">
+          Every product decision starts with clarity, speed, and complete user control.
+        </p>
       </div>
 
-      <div class="audience-grid">
-        <div class="reveal-up audience-card" style="transition-delay: 60ms;">
-          <div>
-            <span style="display:inline-block; font-size:12px; font-weight:700; color:#71717A; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">
-              For Individuals &amp; Households
-            </span>
-            <h3 class="font-display" style="margin:0; font-size:24px; font-weight:800; color:#0A0A0C;">
-              Every personal bill, settled quietly.
-            </h3>
-            <p style="margin:10px 0 0; font-size:14.5px; line-height:1.65; color:#52525B;">
-              Keep your home and digital life running without ever logging in to pay an invoice manually.
+      <div class="culture-grid">
+        <div class="reveal-up culture-card" style="transition-delay: 60ms;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="culture-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="font-display" style="margin:0; font-size:21px; font-weight:800; color:#0A0A0C;">Automate the mundane</h3>
+            <p style="margin:0; font-size:14.5px; line-height:1.65; color:#52525B;">
+              If a payment repeats every month, a human shouldn’t have to remember it. We turn recurring obligations into silent, dependable rails.
             </p>
           </div>
-
-          <ul class="audience-list">
-            <li><span class="audience-dot"></span><span>Netflix, Spotify, Apple Music, iCloud &amp; Starlink</span></li>
-            <li><span class="audience-dot"></span><span>Monthly rent, municipal water &amp; electricity meters</span></li>
-            <li><span class="audience-dot"></span><span>Automatic 1-to-1 family or landlord transfers</span></li>
-          </ul>
+          <span style="font-size:12px; font-weight:700; color:#71717A;">01 / ZERO BUSYWORK</span>
         </div>
 
-        <div class="reveal-up audience-card" style="transition-delay: 120ms;">
-          <div>
-            <span style="display:inline-block; font-size:12px; font-weight:700; color:#71717A; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">
-              For Founders &amp; Operators
-            </span>
-            <h3 class="font-display" style="margin:0; font-size:24px; font-weight:800; color:#0A0A0C;">
-              Payroll, taxes &amp; SaaS on rails.
-            </h3>
-            <p style="margin:10px 0 0; font-size:14.5px; line-height:1.65; color:#52525B;">
-              Eliminate admin days by automating contractor links, fixed overhead, and quarterly tax vaults.
+        <div class="reveal-up culture-card" style="transition-delay: 120ms;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="culture-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <h3 class="font-display" style="margin:0; font-size:21px; font-weight:800; color:#0A0A0C;">Radical clarity</h3>
+            <p style="margin:0; font-size:14.5px; line-height:1.65; color:#52525B;">
+              No hidden fees, no confusing statements. Live spend, break-even math, and tax reserves stay visible in plain sight.
             </p>
           </div>
+          <span style="font-size:12px; font-weight:700; color:#71717A;">02 / TRANSPARENT MATH</span>
+        </div>
 
-          <ul class="audience-list">
-            <li><span class="audience-dot"></span><span>Share one sign-up link so your whole team gets paid</span></li>
-            <li><span class="audience-dot"></span><span>Isolate tax reserves automatically on every incoming deposit</span></li>
-            <li><span class="audience-dot"></span><span>Track unit fixed cost and monthly break-even live</span></li>
-          </ul>
+        <div class="reveal-up culture-card" style="transition-delay: 180ms;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="culture-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h3 class="font-display" style="margin:0; font-size:21px; font-weight:800; color:#0A0A0C;">Always your call</h3>
+            <p style="margin:0; font-size:14.5px; line-height:1.65; color:#52525B;">
+              True automation never takes away control. Pause any subscription, adjust any payout, or freeze everything in one tap.
+            </p>
+          </div>
+          <span style="font-size:12px; font-weight:700; color:#71717A;">03 / INSTANT AUTHORITY</span>
         </div>
       </div>
 
-      <div class="reveal-up about-cta-banner" style="transition-delay: 160ms;">
+      <!-- Final Conversion Banner -->
+      <div class="reveal-up about-cta-banner" style="transition-delay: 140ms;">
         <div style="max-width:560px;">
           <h2 class="section-h2-dark">
-            Ready to put your finances on <span class="font-editorial-italic">autopilot?</span>
+            Join 142,000+ households &amp; teams on <span class="font-editorial-italic">autopilot.</span>
           </h2>
           <p style="margin:12px 0 0; font-size:15px; line-height:1.65; color:#A1A1AA;">
-            Download Sileta on iOS, Android, Windows, or macOS and set up your first automated rule in under a minute.
+            Download Sileta on Mobile or Desktop and automate your bills, tax reserves, and team payouts in under 60 seconds.
           </p>
         </div>
 
@@ -1456,7 +867,7 @@
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
           </button>
           <a href="index.html#calculators" class="btn-pill-glass" style="background:#181A20;">
-            <span>Explore Calculators</span>
+            <span>Try Live Calculators</span>
           </a>
         </div>
       </div>
@@ -1498,6 +909,8 @@
             <span id="footCareIcon" class="footer-acc-plus" style="font-size:18px; color:#A1A1AA;">+</span>
           </button>
           <ul id="footCareList" class="footer-list is-mobile-collapsed">
+            <li><a href="individual.html">Sileta Individual</a></li>
+            <li><a href="business.html">Sileta Business</a></li>
             <li><a href="about.html">About Sileta</a></li>
             <li><a href="index.html#security">Bank-Grade Safety</a></li>
             <li><a href="index.html#how-it-works">How Sileta Works</a></li>
@@ -1558,9 +971,7 @@
               <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.7" />
               <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
             </linearGradient>
-            <mask id="waveBottomFade">
-              <rect width="1440" height="200" fill="url(#siletaWaveFadeMask)" />
-            </mask>
+            <mask id="waveBottomFade"><rect width="1440" height="200" fill="url(#siletaWaveFadeMask)" /></mask>
           </defs>
           <g mask="url(#waveBottomFade)">
             <path d="M-40,124 C220,42 460,168 740,104 C1010,44 1230,148 1480,78 L1480,210 L-40,210 Z" fill="url(#siletaWaveFill1)" />
@@ -1611,66 +1022,47 @@
       <button onclick="closeDownloadModal()" class="modal-close-btn" aria-label="Close modal">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
-
       <div class="app-modal-badge-row">
         <div class="sileta-monogram">S</div>
         <span id="modalContextBadge" class="app-modal-context">App-Locked Feature</span>
       </div>
-
       <h3 class="font-display" style="margin:0; font-size:26px; font-weight:800; line-height:1.15; color:#ffffff;">
         Unlock this in the <span class="font-editorial-italic" style="color:#D4D4D8;">Sileta app.</span>
       </h3>
       <p style="margin:10px 0 0; font-size:14.5px; line-height:1.6; color:#A1A1AA;">
         Install Sileta on Mobile or Desktop to link accounts, authorize recurring bills, and manage team payouts in real time.
       </p>
-
       <div class="app-modal-grid">
         <div class="platform-list">
           <button onclick="triggerAppDownload('Sileta for iOS (App Store)')" class="platform-btn is-primary">
             <span class="platform-btn-left">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
-              <span>
-                <span class="platform-title">Download for iOS</span>
-                <span class="platform-meta">App Store &bull; iPhone &amp; iPad</span>
-              </span>
+              <span><span class="platform-title">Download for iOS</span><span class="platform-meta">App Store &bull; iPhone &amp; iPad</span></span>
             </span>
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
           </button>
-
           <button onclick="triggerAppDownload('Sileta for Android (Play / APK)')" class="platform-btn">
             <span class="platform-btn-left">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.517.224-.993.609-1.34zM14.852 13.06l2.68 2.68-11.27 6.453 8.59-9.133zm3.892-3.443l2.927 1.676c.77.441.77 1.547 0 1.988l-2.927 1.676-2.83-2.83 2.83-2.51zm-1.212-.694l-2.68 2.68-8.59-9.133 11.27 6.453z"/></svg>
-              <span>
-                <span class="platform-title">Download for Android</span>
-                <span class="platform-meta">Google Play &amp; Direct APK</span>
-              </span>
+              <span><span class="platform-title">Download for Android</span><span class="platform-meta">Google Play &amp; Direct APK</span></span>
             </span>
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="flex-shrink:0; opacity:0.65;"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
           </button>
-
           <button onclick="triggerAppDownload('Sileta for Windows (.exe)')" class="platform-btn">
             <span class="platform-btn-left">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 2.9V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.1L11.5 19.75V12.5Z"/></svg>
-              <span>
-                <span class="platform-title">Download for Windows</span>
-                <span class="platform-meta">Windows 10 / 11 &bull; 64-bit</span>
-              </span>
+              <span><span class="platform-title">Download for Windows</span><span class="platform-meta">Windows 10 / 11 &bull; 64-bit</span></span>
             </span>
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="flex-shrink:0; opacity:0.65;"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
           </button>
-
           <button onclick="triggerAppDownload('Sileta for macOS (.dmg)')" class="platform-btn">
             <span class="platform-btn-left">
               <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              <span>
-                <span class="platform-title">Download for macOS</span>
-                <span class="platform-meta">Apple Silicon &amp; Intel</span>
-              </span>
+              <span><span class="platform-title">Download for macOS</span><span class="platform-meta">Apple Silicon &amp; Intel</span></span>
             </span>
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="flex-shrink:0; opacity:0.65;"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
           </button>
         </div>
-
         <div class="qr-card">
           <div class="qr-frame">
             <svg width="112" height="112" style="color:#0A0A0C;" viewBox="0 0 33 33" fill="currentColor" aria-label="QR Code for Sileta Mobile App">
@@ -1693,17 +1085,12 @@
       <button onclick="closeLoginModal()" style="position:absolute; top:18px; right:18px; width:32px; height:32px; border-radius:999px; background:#F4F5F7; color:#52525B; display:flex; align-items:center; justify-content:center;" aria-label="Close login modal">
         <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
-
       <h3 class="font-display" style="margin:0; font-size:23px; font-weight:800; color:#0A0A0C;">Log in to Sileta</h3>
       <p style="margin:6px 0 0; font-size:14px; color:#52525B;">Enter your email to approve sign-in via the Sileta app.</p>
-
       <form onsubmit="handleLoginSubmit(event)" style="margin-top:20px; display:flex; flex-direction:column; gap:14px;">
         <input id="loginEmail" type="email" required placeholder="name@email.com" style="width:100%; padding:14px 16px; border-radius:14px; background:#F4F5F7; border:1px solid rgba(10,10,12,0.08); outline:none; font-size:14px; color:#0A0A0C;" />
-        <button type="submit" style="width:100%; padding:14px; border-radius:999px; background:#0A0A0C; color:#ffffff; font-weight:600; font-size:14px;">
-          Continue
-        </button>
+        <button type="submit" style="width:100%; padding:14px; border-radius:999px; background:#0A0A0C; color:#ffffff; font-weight:600; font-size:14px;">Continue</button>
       </form>
-
       <p style="margin:16px 0 0; font-size:12.5px; text-align:center; color:#71717A;">
         Don&apos;t have the app yet?
         <button onclick="closeLoginModal(); openDownloadModal('Sileta app enrollment')" style="font-weight:700; color:#0A0A0C; text-decoration:underline;">Get the App</button>
@@ -1711,7 +1098,6 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div id="toastWrap" class="toast-wrap"></div>
 
   <!-- =========================================================
@@ -1747,7 +1133,6 @@
         }
       });
     }, { threshold: 0.04, rootMargin: '0px 0px -10px 0px' });
-
     revealEls.forEach(el => revealObserver.observe(el));
 
     // Borderless Navbar + Section-Aware Light/Dark State
@@ -1767,12 +1152,10 @@
         navBlurLayer.classList.toggle('is-visible', scrolled);
         lastScrolled = scrolled;
       }
-
       const overLight = lightSections.some(sec => {
         const rect = sec.getBoundingClientRect();
         return rect.top <= 36 && rect.bottom >= 36;
       });
-
       if (overLight !== lastOverLight) {
         siteHeader.classList.toggle('over-light', overLight);
         lastOverLight = overLight;
@@ -1781,10 +1164,7 @@
 
     window.addEventListener('scroll', () => {
       if (!navTicking) {
-        requestAnimationFrame(() => {
-          updateHeaderState();
-          navTicking = false;
-        });
+        requestAnimationFrame(() => { updateHeaderState(); navTicking = false; });
         navTicking = true;
       }
     }, { passive: true });
@@ -1793,6 +1173,81 @@
 
     mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
     function closeMobileMenu() { mobileMenu.classList.add('hidden'); }
+    function toggleMobileServices() {
+      const sub = document.getElementById('mobileServicesSub');
+      const icon = document.getElementById('mobileServicesIcon');
+      const btn = document.getElementById('mobileServicesBtn');
+      const isHidden = sub.classList.contains('hidden');
+      sub.classList.toggle('hidden', !isHidden);
+      icon.textContent = isHidden ? '−' : '+';
+      if (btn) btn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    // Revolut-style Interactive Milestones
+    const milestones = {
+      '2024': {
+        year: '2024',
+        title: 'Born to eliminate manual bill days.',
+        body: 'Sileta launched with a simple promise: combine scattered streaming subscriptions, municipal utilities, and rent into one predictable monthly settlement—backed by AES-256 vault security.',
+        metrics: [
+          ['First milestone', '10,000 automated rules', '#ffffff'],
+          ['Core release', 'Unified Bill Ledger', '#ffffff'],
+          ['Security standard', 'AES-256 + 1-Tap Freeze', '#34D399']
+        ]
+      },
+      '2025': {
+        year: '2025',
+        title: 'Built for teams, payroll & auto-taxes.',
+        body: 'Founders and freelancers asked for the same calm automation at work. We shipped 1-link team onboarding, instant contractor payouts, and automated 22% deposit tax vaults.',
+        metrics: [
+          ['Business launch', 'Team Payout Links', '#ffffff'],
+          ['Tax protection', '22% Auto-Reserve Vaults', '#ffffff'],
+          ['Clearing uptime', '99.98% verified', '#34D399']
+        ]
+      },
+      '2026': {
+        year: '2026',
+        title: '142,000+ households & teams on autopilot.',
+        body: 'With native iOS, Android, Windows, and macOS apps plus built-in financial calculators, Sileta now settles over $420M annually with sub-minute setup.',
+        metrics: [
+          ['Active base', '142,000+ users & teams', '#ffffff'],
+          ['Annual settled', '$420M+ automated', '#ffffff'],
+          ['Platform suite', 'Universal v2.4 Build', '#34D399']
+        ]
+      },
+      'next': {
+        year: 'Next',
+        title: 'Intelligent cash-flow forecasting.',
+        body: 'We’re expanding smart bill negotiation, instant multi-currency team rails, and predictive cash-reserve alerts so your money always stays one step ahead.',
+        metrics: [
+          ['Upcoming rail', 'Multi-currency payouts', '#ffffff'],
+          ['Smart guardrails', 'Price-hike detection', '#ffffff'],
+          ['Goal', 'Zero financial admin', '#34D399']
+        ]
+      }
+    };
+
+    function selectMilestone(key, btn) {
+      const data = milestones[key];
+      if (!data) return;
+      document.querySelectorAll('.timeline-tab-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      const stage = document.getElementById('timelineStage');
+      stage.classList.remove('tab-animate');
+      void stage.offsetWidth;
+      stage.classList.add('tab-animate');
+
+      document.getElementById('tlYear').textContent = data.year;
+      document.getElementById('tlTitle').textContent = data.title;
+      document.getElementById('tlBody').textContent = data.body;
+      document.getElementById('tlMetrics').innerHTML = data.metrics.map(([k, v, color]) => `
+        <div class="tl-metric-line">
+          <span style="color:#A1A1AA;">${k}</span>
+          <span style="color:${color}; font-weight:700;">${v}</span>
+        </div>
+      `).join('');
+    }
 
     // Footer Mobile Accordions
     function toggleFooterAccordion(listId, iconId) {
@@ -1807,52 +1262,24 @@
     // Modals
     const downloadModal = document.getElementById('downloadModal');
     const loginModal = document.getElementById('loginModal');
-
     function openDownloadModal(featureLabel = 'automated settlements') {
       document.getElementById('modalContextBadge').textContent = `Unlock ${featureLabel}`;
       downloadModal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
-
-    function closeDownloadModal() {
-      downloadModal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function triggerAppDownload(platform) {
-      showToast(`Downloading ${platform}`, 'Verified installer starting now.');
-      setTimeout(closeDownloadModal, 600);
-    }
-
-    function openLoginModal() {
-      loginModal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLoginModal() {
-      loginModal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
+    function closeDownloadModal() { downloadModal.classList.add('hidden'); document.body.style.overflow = ''; }
+    function triggerAppDownload(platform) { showToast(`Downloading ${platform}`, 'Verified installer starting now.'); setTimeout(closeDownloadModal, 600); }
+    function openLoginModal() { loginModal.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    function closeLoginModal() { loginModal.classList.add('hidden'); document.body.style.overflow = ''; }
     function handleLoginSubmit(e) {
       e.preventDefault();
       const email = document.getElementById('loginEmail').value.trim();
       closeLoginModal();
       showToast('Check your Sileta app', `Approve the sign-in request sent for ${email}.`);
     }
-
-    downloadModal.addEventListener('click', (e) => {
-      if (e.target === downloadModal) closeDownloadModal();
-    });
-    loginModal.addEventListener('click', (e) => {
-      if (e.target === loginModal) closeLoginModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeDownloadModal();
-        closeLoginModal();
-      }
-    });
+    downloadModal.addEventListener('click', (e) => { if (e.target === downloadModal) closeDownloadModal(); });
+    loginModal.addEventListener('click', (e) => { if (e.target === loginModal) closeLoginModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDownloadModal(); closeLoginModal(); } });
   </script>
 </body>
 </html>
