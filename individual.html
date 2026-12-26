@@ -75,52 +75,90 @@
     .nav-feathered-blur.is-visible { opacity: 1; }
     .nav-inner { position: relative; z-index: 10; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .nav-left { display: flex; align-items: center; gap: 32px; min-width: 0; }
-    .nav-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.03em; color: #ffffff; flex-shrink: 0; transition: color 0.25s ease; display: inline-flex; align-items: center; gap: 8px; }
-    .nav-badge-personal {
-      font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.03em;
-      padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #E4E4E7;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
+    .nav-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.03em; color: #ffffff; flex-shrink: 0; transition: color 0.25s ease; }
     .nav-links { display: none; align-items: center; gap: 24px; font-size: 13.5px; font-weight: 500; color: rgba(255, 255, 255, 0.82); }
     .nav-link { transition: color 0.2s ease; }
     .nav-link:hover { color: #ffffff; }
 
     /* Services Hover Dropdown */
-    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
-    .nav-dropdown-trigger {
-      display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 500;
-      color: inherit; padding: 8px 0; transition: color 0.2s ease;
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
     }
-    .nav-dropdown-trigger svg { width: 13px; height: 13px; opacity: 0.75; transition: transform 0.25s var(--ease-out-expo), opacity 0.2s ease; }
+    .nav-dropdown-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: inherit;
+      padding: 8px 0;
+      transition: color 0.2s ease;
+    }
+    .nav-dropdown-trigger svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0.75;
+      transition: transform 0.25s var(--ease-out-expo), opacity 0.2s ease;
+    }
     .nav-dropdown:hover .nav-dropdown-trigger,
     .nav-dropdown:focus-within .nav-dropdown-trigger { color: #ffffff; }
     .nav-dropdown:hover .nav-dropdown-trigger svg,
     .nav-dropdown:focus-within .nav-dropdown-trigger svg { transform: rotate(180deg); opacity: 1; }
 
     .nav-dropdown-menu {
-      position: absolute; top: 100%; left: -12px; padding-top: 8px; width: 256px;
-      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(6px);
+      position: absolute;
+      top: 100%;
+      left: -12px;
+      padding-top: 8px;
+      width: 248px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(6px);
       transition: opacity 0.22s var(--ease-out-expo), transform 0.22s var(--ease-out-expo), visibility 0.22s ease;
       z-index: 60;
     }
     .nav-dropdown:hover .nav-dropdown-menu,
     .nav-dropdown:focus-within .nav-dropdown-menu {
-      opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
     }
     .nav-dropdown-panel {
-      border-radius: 18px; background: rgba(14, 15, 19, 0.96);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.13); box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
-      padding: 8px; display: flex; flex-direction: column; gap: 4px;
+      border-radius: 18px;
+      background: rgba(14, 15, 19, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
     .nav-dropdown-item {
-      display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 12px;
       transition: background-color 0.2s ease;
     }
     .nav-dropdown-item:hover { background: rgba(255, 255, 255, 0.08); }
-    .nav-dropdown-item.is-current { background: rgba(255, 255, 255, 0.1); }
-    .nav-dropdown-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 700; color: #ffffff; display: flex; align-items: center; justify-content: space-between; }
-    .nav-dropdown-desc { font-size: 11.5px; color: #A1A1AA; line-height: 1.35; }
+    .nav-dropdown-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .nav-dropdown-desc {
+      font-size: 11.5px;
+      color: #A1A1AA;
+      line-height: 1.35;
+    }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .nav-login-btn {
@@ -145,17 +183,16 @@
 
     /* Light-section adaptive navbar state */
     .site-header.over-light .nav-brand { color: #111216; }
-    .site-header.over-light .nav-badge-personal { background: rgba(17, 18, 22, 0.08); color: #111216; }
     .site-header.over-light .nav-links { color: rgba(17, 18, 22, 0.72); }
     .site-header.over-light .nav-link:hover,
     .site-header.over-light .nav-dropdown:hover .nav-dropdown-trigger,
     .site-header.over-light .nav-dropdown:focus-within .nav-dropdown-trigger { color: #111216; }
     .site-header.over-light .nav-dropdown-panel {
-      background: rgba(255, 255, 255, 0.97); border-color: rgba(10, 10, 12, 0.1);
+      background: rgba(255, 255, 255, 0.97);
+      border-color: rgba(10, 10, 12, 0.1);
       box-shadow: 0 20px 44px rgba(10, 10, 12, 0.14);
     }
-    .site-header.over-light .nav-dropdown-item:hover,
-    .site-header.over-light .nav-dropdown-item.is-current { background: #F4F5F7; }
+    .site-header.over-light .nav-dropdown-item:hover { background: #F4F5F7; }
     .site-header.over-light .nav-dropdown-title { color: #0A0A0C; }
     .site-header.over-light .nav-dropdown-desc { color: #71717A; }
     .site-header.over-light .nav-login-btn { color: #111216; }
@@ -627,17 +664,14 @@
 <body>
 
   <!-- =========================================================
-       1. BORDERLESS FEATHERED-BLUR NAVBAR
+       1. BORDERLESS FEATHERED-BLUR NAVBAR (EXACT INDEX PARITY)
   ========================================================== -->
   <header id="siteHeader" class="site-header">
     <div id="navBlurLayer" class="nav-feathered-blur"></div>
 
     <div class="container nav-inner">
       <div class="nav-left">
-        <a href="index.html" class="nav-brand">
-          <span>Sileta</span>
-          <span class="nav-badge-personal">Personal</span>
-        </a>
+        <a href="index.html" class="nav-brand">Sileta</a>
 
         <nav class="nav-links">
           <div class="nav-dropdown">
@@ -647,11 +681,8 @@
             </button>
             <div class="nav-dropdown-menu" role="menu">
               <div class="nav-dropdown-panel">
-                <a href="individual.html" class="nav-dropdown-item is-current" role="menuitem">
-                  <span class="nav-dropdown-title">
-                    <span>Individual</span>
-                    <span style="font-size:10px; font-weight:600; opacity:0.65;">Active</span>
-                  </span>
+                <a href="individual.html" class="nav-dropdown-item" role="menuitem">
+                  <span class="nav-dropdown-title">Individual</span>
                   <span class="nav-dropdown-desc">Bills, subscriptions &amp; personal auto-pay</span>
                 </a>
                 <a href="business.html" class="nav-dropdown-item" role="menuitem">
@@ -662,17 +693,17 @@
             </div>
           </div>
 
-          <a href="#bill-autopilot" class="nav-link">Bills &amp; Subs</a>
-          <a href="#split-share" class="nav-link">Household Splits</a>
-          <a href="#paycheck-planner" class="nav-link">Payday Planner</a>
-          <a href="#security" class="nav-link">Protection</a>
+          <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+          <a href="index.html#payouts" class="nav-link">Payouts</a>
+          <a href="index.html#calculators" class="nav-link">Calculators</a>
+          <a href="index.html#security" class="nav-link">Security</a>
           <a href="about.html" class="nav-link">About</a>
         </nav>
       </div>
 
       <div class="nav-actions">
         <button onclick="openLoginModal()" class="nav-login-btn">Log in</button>
-        <button onclick="openDownloadModal('Sileta Personal Autopilot')" class="nav-cta-btn">
+        <button onclick="openDownloadModal('full automated settlements')" class="nav-cta-btn">
           <span>Get the App</span>
           <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
         </button>
@@ -684,18 +715,18 @@
 
     <!-- Floating Mobile Dropdown Card -->
     <div id="mobileMenu" class="mobile-menu-dropdown hidden">
-      <button type="button" onclick="toggleMobileServices()" class="mobile-services-btn" aria-expanded="false">
+      <button type="button" id="mobileServicesBtn" onclick="toggleMobileServices()" class="mobile-services-btn" aria-expanded="false">
         <span>Services</span>
         <span id="mobileServicesIcon" style="font-size:16px; color:#A1A1AA;">+</span>
       </button>
       <div id="mobileServicesSub" class="mobile-services-sub hidden">
-        <a href="individual.html" onclick="closeMobileMenu()" style="color:#ffffff; font-weight:600;">Individual (Current)</a>
+        <a href="individual.html" onclick="closeMobileMenu()">Individual</a>
         <a href="business.html" onclick="closeMobileMenu()">Business</a>
       </div>
-      <a href="#bill-autopilot" onclick="closeMobileMenu()">Bills &amp; Subs</a>
-      <a href="#split-share" onclick="closeMobileMenu()">Household Splits</a>
-      <a href="#paycheck-planner" onclick="closeMobileMenu()">Payday Planner</a>
-      <a href="#security" onclick="closeMobileMenu()">Protection</a>
+      <a href="index.html#how-it-works" onclick="closeMobileMenu()">How It Works</a>
+      <a href="index.html#payouts" onclick="closeMobileMenu()">Payouts</a>
+      <a href="index.html#calculators" onclick="closeMobileMenu()">Calculators</a>
+      <a href="index.html#security" onclick="closeMobileMenu()">Security</a>
       <a href="about.html" onclick="closeMobileMenu()">About</a>
       <button onclick="closeMobileMenu(); openLoginModal()" class="mobile-login-item">Log in</button>
     </div>
@@ -1484,9 +1515,11 @@
     function toggleMobileServices() {
       const sub = document.getElementById('mobileServicesSub');
       const icon = document.getElementById('mobileServicesIcon');
+      const btn = document.getElementById('mobileServicesBtn');
       const isHidden = sub.classList.contains('hidden');
       sub.classList.toggle('hidden', !isHidden);
       icon.textContent = isHidden ? '−' : '+';
+      if (btn) btn.setAttribute('aria-expanded', String(isHidden));
     }
 
     function toggleFooterAccordion(listId, iconId) {
